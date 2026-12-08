@@ -1,7 +1,7 @@
 "use client";
 
+import { Monitor, Moon, Sun } from "@/components/doodle/doodle-icons";
 import { APPEARANCE_STYLES, getComponentRoundness, getThemeConfig } from "@/lib/theme";
-import { ComputerDesktopIcon, MoonIcon, SunIcon } from "@heroicons/react/24/outline";
 import { ThemeMode } from "@zitadel/proto/zitadel/settings/v2/branding_settings_pb";
 import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
@@ -63,21 +63,21 @@ export default function ThemeSwitch() {
         onClick={() => setTheme("light")}
         aria-label="Switch to light mode"
       >
-        <SunIcon className="h-5 w-5" />
+        <Sun className="h-5 w-5" />
       </button>
       <button
         className={`doodle-seg flex h-8 w-8 flex-row items-center justify-center ${toggleRoundness} transition-colors ${getSelectedButtonStyle(theme === "system")} ${theme === "system" ? "doodle-seg-active" : ""}`}
         onClick={() => setTheme("system")}
         aria-label="Switch to system mode"
       >
-        <ComputerDesktopIcon className="h-4 w-4" />
+        <Monitor className="h-5 w-5" />
       </button>
       <button
         className={`doodle-seg flex h-8 w-8 flex-row items-center justify-center ${toggleRoundness} transition-colors ${getSelectedButtonStyle(theme === "dark")} ${theme === "dark" ? "doodle-seg-active" : ""}`}
         onClick={() => setTheme("dark")}
         aria-label="Switch to dark mode"
       >
-        <MoonIcon className="h-4 w-4" />
+        <Moon className="h-5 w-5" />
       </button>
     </div>
   );

@@ -149,3 +149,10 @@ export const Spoon = icon(
     <path d="M32 28v30" />
   </g>,
 );
+
+export const Monitor = icon(
+  <>
+    <rect x="8" y="12" width="48" height="32" rx="4" />
+    <path d="M24 52h16M32 44v8" />
+  </>,
+);

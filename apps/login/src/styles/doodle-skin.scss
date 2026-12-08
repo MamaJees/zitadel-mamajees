@@ -168,6 +168,22 @@ html.doodle-skin .doodle-row:hover {
   transform: rotate(-0.5deg);
 }
 
+/* Selected auth-method tile: thicker primary-colored rough border. */
+html.doodle-skin .doodle-tile-active::before {
+  border-color: var(--theme-light-primary-500, var(--doodle-pen));
+  border-width: 2.5px;
+}
+
+html.doodle-skin.dark .doodle-tile-active::before,
+.dark html.doodle-skin .doodle-tile-active::before {
+  border-color: var(--theme-dark-primary-500, var(--doodle-sky));
+}
+
+html.doodle-skin .doodle-tile-focus {
+  outline: 2px dashed var(--theme-light-primary-500, var(--doodle-pen));
+  outline-offset: 3px;
+}
+
 html.doodle-skin .doodle-input:focus-visible {
   outline: 2px dashed var(--theme-light-primary-500, var(--doodle-pen));
   outline-offset: 3px;
@@ -192,13 +208,17 @@ html.doodle-skin .doodle-seg {
   border-radius: 12px 4px 14px 6px / 6px 14px 4px 12px;
 }
 
+html.doodle-skin .doodle-seg svg {
+  filter: url(#doodle-rough);
+}
+
 html.doodle-skin .doodle-seg-active {
   outline: 2px dashed var(--doodle-line);
   outline-offset: -5px;
 }
 
 /* Scribble underline for links inside cards. */
-html.doodle-skin .doodle-card a:not(.doodle-btn):not(.doodle-idp-btn) {
+html.doodle-skin .doodle-card a:not(.doodle-btn):not(.doodle-idp-btn):not(.doodle-panel) {
   text-decoration: none;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='6' viewBox='0 0 12 6'%3E%3Cpath d='M0 3Q3 0 6 3T12 3' fill='none' stroke='%23e0603f' stroke-width='1.5'/%3E%3C/svg%3E");
   background-repeat: repeat-x;
