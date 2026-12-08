@@ -69,8 +69,8 @@ type BrandingColors = {
   };
 };
 
-export function setTheme(document: any, policy?: BrandingSettings) {
-  const lP: BrandingColors = {
+function resolveBrandingColors(policy?: BrandingSettings): BrandingColors {
+  return {
     lightTheme: {
       backgroundColor: policy?.lightTheme?.backgroundColor || BACKGROUND,
       fontColor: policy?.lightTheme?.fontColor || TEXT,
@@ -84,38 +84,62 @@ export function setTheme(document: any, policy?: BrandingSettings) {
       warnColor: policy?.darkTheme?.warnColor || DARK_WARN,
     },
   };
+}
 
+/** Pick a warm yellow sun color that keeps >= 3.0 contrast against the light background. */
+export function computeLegibleSunColor(lightBg: string): string {
+  let c = tinycolor("#eab308");
+  for (let i = 0; i < 8 && tinycolor.readability(c, lightBg) < 3.0; i++) {
+    c = c.darken(4);
+  }
+  return c.toHexString();
+}
+
+function collectThemeEntries(policy?: BrandingSettings): Array<[string, string]> {
+  const lP = resolveBrandingColors(policy);
   const dark = computeMap(lP, true);
   const light = computeMap(lP, false);
+  const out: Array<[string, string]> = [["--doodle-sun", computeLegibleSunColor(lP.lightTheme.backgroundColor)]];
 
-  setColorShades(dark.background, "background", "dark", document);
-  setColorShades(light.background, "background", "light", document);
+  const pushShades = (map: Color[], type: string, theme: string) => {
+    map.forEach((color) => {
+      out.push([`--theme-${theme}-${type}-${color.name}`, color.hex]);
+      out.push([`--theme-${theme}-${type}-contrast-${color.name}`, color.contrastColor]);
+    });
+  };
+  const pushAlpha = (map: Color[], type: string, theme: string) => {
+    map.forEach((color) => {
+      out.push([`--theme-${theme}-${type}-${color.name}`, color.hex]);
+      out.push([`--theme-${theme}-${type}-contrast-${color.name}`, color.contrastColor]);
+      out.push([`--theme-${theme}-${type}-secondary-${color.name}`, `${color.hex}c7`]);
+    });
+  };
 
-  setColorShades(dark.primary, "primary", "dark", document);
-  setColorShades(light.primary, "primary", "light", document);
+  pushShades(dark.background, "background", "dark");
+  pushShades(light.background, "background", "light");
+  pushShades(dark.primary, "primary", "dark");
+  pushShades(light.primary, "primary", "light");
+  pushShades(dark.warn, "warn", "dark");
+  pushShades(light.warn, "warn", "light");
+  pushAlpha(dark.text, "text", "dark");
+  pushAlpha(light.text, "text", "light");
+  pushAlpha(dark.link, "link", "dark");
+  pushAlpha(light.link, "link", "light");
 
-  setColorShades(dark.warn, "warn", "dark", document);
-  setColorShades(light.warn, "warn", "light", document);
-
-  setColorAlpha(dark.text, "text", "dark", document);
-  setColorAlpha(light.text, "text", "light", document);
-
-  setColorAlpha(dark.link, "link", "dark", document);
-  setColorAlpha(light.link, "link", "light", document);
+  return out;
 }
 
-function setColorShades(map: Color[], type: string, theme: string, document: any) {
-  map.forEach((color) => {
-    document.documentElement.style.setProperty(`--theme-${theme}-${type}-${color.name}`, color.hex);
-    document.documentElement.style.setProperty(`--theme-${theme}-${type}-contrast-${color.name}`, color.contrastColor);
-  });
+/** Pure SSR-safe :root CSS block so Console branding colors are present on first paint (no dark-mode flash). */
+export function buildThemeCssVars(policy?: BrandingSettings): string {
+  const decls = collectThemeEntries(policy)
+    .map(([k, v]) => `${k}:${v};`)
+    .join("");
+  return `:root{${decls}}`;
 }
 
-function setColorAlpha(map: Color[], type: string, theme: string, document: any) {
-  map.forEach((color) => {
-    document.documentElement.style.setProperty(`--theme-${theme}-${type}-${color.name}`, color.hex);
-    document.documentElement.style.setProperty(`--theme-${theme}-${type}-contrast-${color.name}`, color.contrastColor);
-    document.documentElement.style.setProperty(`--theme-${theme}-${type}-secondary-${color.name}`, `${color.hex}c7`);
+export function setTheme(document: any, policy?: BrandingSettings) {
+  collectThemeEntries(policy).forEach(([k, v]) => {
+    document.documentElement.style.setProperty(k, v);
   });
 }
 

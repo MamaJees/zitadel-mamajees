@@ -1,8 +1,8 @@
 "use client";
 
+import { Spinner } from "@/components/spinner";
 import { APPEARANCE_STYLES, getComponentRoundness, getThemeConfig } from "@/lib/theme";
 import { clsx } from "clsx";
-import { Loader2Icon } from "lucide-react";
 import { ButtonHTMLAttributes, DetailedHTMLProps, forwardRef } from "react";
 import { useFormStatus } from "react-dom";
 
@@ -42,7 +42,7 @@ export const BaseButton = forwardRef<HTMLButtonElement, SignInWithIdentityProvid
     >
       <div className="flex flex-1 items-center justify-between gap-4">
         <div className="flex flex-1 flex-row items-center">{props.children}</div>
-        {formStatus.pending && <Loader2Icon className="h-4 w-4 animate-spin" />}
+        {formStatus.pending && <Spinner className="h-4 w-4" />}
       </div>
     </button>
   );

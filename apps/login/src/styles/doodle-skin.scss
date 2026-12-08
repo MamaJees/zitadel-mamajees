@@ -19,6 +19,7 @@ html.doodle-skin {
 }
 
 html.doodle-skin body {
+  overflow-x: hidden;
   background-color: var(--theme-light-background-500, var(--doodle-paper));
   color: var(--theme-light-text-500, var(--doodle-ink));
 }
@@ -255,6 +256,14 @@ html.doodle-skin.dark .doodle-tape,
 
 .doodle-tone-ink {
   color: var(--theme-light-text-500, var(--doodle-ink));
+}
+
+.doodle-tone-sun {
+  color: var(--doodle-sun, #b87d00);
+}
+
+.doodle-spinner {
+  filter: url(#doodle-rough);
 }
 
 .dark .doodle-tone-blue {

@@ -66,7 +66,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <Suspense
               fallback={
                 <BackgroundWrapper
-                  className={`doodle-canvas bg-background-light-500 dark:bg-background-dark-500 relative flex min-h-screen flex-col justify-center`}
+                  className={`doodle-canvas bg-background-light-500 dark:bg-background-dark-500 relative flex min-h-dvh flex-col justify-center overflow-x-hidden`}
                 >
                   <DoodleScene />
                   <div className="relative mx-auto w-full max-w-[440px] py-8">
@@ -82,10 +82,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             >
               <LanguageProvider>
                 <BackgroundWrapper
-                  className={`doodle-canvas bg-background-light-500 dark:bg-background-dark-500 relative flex min-h-screen flex-col justify-center`}
+                  className={`doodle-canvas bg-background-light-500 dark:bg-background-dark-500 relative flex min-h-dvh flex-col justify-center overflow-x-hidden`}
                 >
                   <DoodleScene />
-                  <div className="relative mx-auto w-full max-w-[1100px] pt-24 pb-28 lg:py-8">
+                  <div className="relative mx-auto w-full max-w-[1100px] pt-14 pb-14 lg:py-8">
                     <div>{children}</div>
                     <div className="mx-auto flex max-w-[440px] flex-row items-center justify-end space-x-4 px-4 py-4 md:max-w-full md:px-8">
                       <LanguageSwitcher languages={languages} />

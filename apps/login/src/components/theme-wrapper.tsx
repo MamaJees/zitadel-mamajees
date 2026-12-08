@@ -1,6 +1,6 @@
 "use client";
 
-import { setTheme } from "@/helpers/colors";
+import { buildThemeCssVars, setTheme } from "@/helpers/colors";
 import { BrandingSettings, ThemeMode } from "@zitadel/proto/zitadel/settings/v2/branding_settings_pb";
 import { useTheme } from "next-themes";
 import { ReactNode, useEffect, useLayoutEffect } from "react";
@@ -14,7 +14,7 @@ type Props = {
 export const ThemeWrapper = ({ children, branding }: Props) => {
   const { setTheme: setNextTheme } = useTheme();
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     setTheme(document, branding);
   }, [branding]);
 
@@ -117,5 +117,10 @@ export const ThemeWrapper = ({ children, branding }: Props) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [branding?.themeMode]);
 
-  return <div>{children}</div>;
+  return (
+    <div>
+      <style id="zitadel-branding-vars" dangerouslySetInnerHTML={{ __html: buildThemeCssVars(branding) }} />
+      {children}
+    </div>
+  );
 };

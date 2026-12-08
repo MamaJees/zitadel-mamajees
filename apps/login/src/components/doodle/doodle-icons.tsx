@@ -156,3 +156,36 @@ export const Monitor = icon(
     <path d="M24 52h16M32 44v8" />
   </>,
 );
+
+export const Croissant = icon(
+  <>
+    <path d="M10 38c4-14 14-20 22-20s18 6 22 20c-6 6-14 8-22 8s-16-2-22-8z" />
+    <path d="M22 20l4 24M42 20l-4 24M14 30l4 12M50 30l-4 12" />
+  </>,
+);
+
+export const Cupcake = icon(
+  <>
+    <path d="M16 32h32l-4 22H20z" />
+    <path d="M14 32c0-8 6-12 10-12 2-6 14-6 16 0 4 0 10 4 10 12" />
+    <circle cx="32" cy="12" r="3" />
+    <path d="M26 32l2 22M38 32l-2 22" />
+  </>,
+);
+
+export const Fork = icon(
+  <g transform="rotate(20 32 32)">
+    <path d="M24 10v16c0 5 4 8 8 8s8-3 8-8V10M29 10v14M35 10v14M32 34v22" />
+  </g>,
+);
+
+export const Ruler = icon(
+  <g transform="rotate(-30 32 32)">
+    <rect x="22" y="8" width="20" height="48" rx="3" />
+    <path d="M22 18h8M22 26h5M22 34h8M22 42h5M22 50h8" />
+  </g>,
+);
+
+export const Cloud = icon(<path d="M18 44h30a10 10 0 0 0 2-19.8A14 14 0 0 0 22 20a11 11 0 0 0-4 24z" />);
+
+export const Spiral = icon(<path d="M32 32c0-4 4-6 7-4 5 3 5 10 0 14-7 5-17 3-21-5-5-10-1-22 10-26 12-5 26 2 29 15" />);
