@@ -38,8 +38,16 @@ export function AuthenticationMethodRadio({
                 }
               >
                 <div className="flex w-full flex-col items-center text-sm">
-                  {method === "passkey" && <Fingerprint className="mb-3 h-9 w-9" />}
-                  {method === "password" && <PasswordKey className="mb-3 h-9 w-9" />}
+                  {method === "passkey" && (
+                    <span className="mb-3 block h-8 w-8">
+                      <Fingerprint />
+                    </span>
+                  )}
+                  {method === "password" && (
+                    <span className="mb-3 block h-8 w-8">
+                      <PasswordKey />
+                    </span>
+                  )}
 
                   <Label>
                     {method === AuthenticationMethod.Passkey && (
