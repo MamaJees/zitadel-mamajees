@@ -54,7 +54,8 @@ html.doodle-skin .ztdl-h1 {
  */
 html.doodle-skin .doodle-card,
 html.doodle-skin .doodle-panel,
-html.doodle-skin .doodle-btn {
+html.doodle-skin .doodle-btn,
+html.doodle-skin .doodle-pill {
   position: relative;
   isolation: isolate;
   border-color: transparent !important;
@@ -63,7 +64,8 @@ html.doodle-skin .doodle-btn {
 
 html.doodle-skin .doodle-card::before,
 html.doodle-skin .doodle-panel::before,
-html.doodle-skin .doodle-btn::before {
+html.doodle-skin .doodle-btn::before,
+html.doodle-skin .doodle-pill::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -74,9 +76,13 @@ html.doodle-skin .doodle-btn::before {
   filter: url(#doodle-rough);
 }
 
+html.doodle-skin .doodle-btn::before,
+html.doodle-skin .doodle-pill::before {
+  border-width: 1.75px;
+}
+
 html.doodle-skin .doodle-btn::before {
   border-color: currentColor;
-  border-width: 1.75px;
 }
 
 html.doodle-skin.dark,
@@ -179,8 +185,7 @@ html.doodle-skin input[type="checkbox"].doodle-checkbox {
 
 /* Language and theme controls. */
 html.doodle-skin .doodle-pill {
-  border: 1.5px solid var(--doodle-line);
-  border-radius: 999px 14px 999px 12px / 14px 999px 12px 999px;
+  border-radius: var(--doodle-sketch-radius) !important;
 }
 
 html.doodle-skin .doodle-seg {
@@ -274,6 +279,11 @@ html.doodle-skin.dark .doodle-tape,
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .doodle-scene-item svg,
+  .doodle-squiggle {
+    animation: doodle-boil 450ms steps(3) infinite;
+  }
+
   .doodle-draw path {
     stroke-dasharray: 1;
     stroke-dashoffset: 1;
@@ -282,6 +292,21 @@ html.doodle-skin.dark .doodle-tape,
 
   .doodle-float {
     animation: doodle-float 3.6s ease-in-out infinite;
+  }
+}
+
+@keyframes doodle-boil {
+  0% {
+    filter: url(#doodle-rough);
+  }
+  33% {
+    filter: url(#doodle-rough-2);
+  }
+  66% {
+    filter: url(#doodle-rough-3);
+  }
+  100% {
+    filter: url(#doodle-rough);
   }
 }
 

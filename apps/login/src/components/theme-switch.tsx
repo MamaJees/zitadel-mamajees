@@ -66,14 +66,14 @@ export default function ThemeSwitch() {
         <SunIcon className="h-5 w-5" />
       </button>
       <button
-        className={`flex h-8 w-8 flex-row items-center justify-center ${toggleRoundness} transition-colors ${getSelectedButtonStyle(theme === "system")}`}
+        className={`doodle-seg flex h-8 w-8 flex-row items-center justify-center ${toggleRoundness} transition-colors ${getSelectedButtonStyle(theme === "system")} ${theme === "system" ? "doodle-seg-active" : ""}`}
         onClick={() => setTheme("system")}
         aria-label="Switch to system mode"
       >
         <ComputerDesktopIcon className="h-4 w-4" />
       </button>
       <button
-        className={`flex h-8 w-8 flex-row items-center justify-center ${toggleRoundness} transition-colors ${getSelectedButtonStyle(theme === "dark")}`}
+        className={`doodle-seg flex h-8 w-8 flex-row items-center justify-center ${toggleRoundness} transition-colors ${getSelectedButtonStyle(theme === "dark")} ${theme === "dark" ? "doodle-seg-active" : ""}`}
         onClick={() => setTheme("dark")}
         aria-label="Switch to dark mode"
       >
