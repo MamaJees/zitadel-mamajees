@@ -11,6 +11,7 @@
   --doodle-sky: #d9e3ff;
   --doodle-ease: cubic-bezier(0.23, 1, 0.32, 1);
   --doodle-sketch-radius: 18px 6px 22px 8px / 8px 22px 6px 18px;
+  --doodle-line: var(--theme-light-text-500, var(--doodle-ink));
 }
 
 html.doodle-skin {
@@ -28,6 +29,17 @@ html.doodle-skin.dark body,
   color: var(--theme-dark-text-500, var(--doodle-paper));
 }
 
+/* Dot-grid paper behind everything. */
+.doodle-canvas {
+  background-image: radial-gradient(circle, rgba(31, 29, 26, 0.13) 1px, transparent 1.4px);
+  background-size: 22px 22px;
+}
+
+html.doodle-skin.dark .doodle-canvas,
+.dark html.doodle-skin .doodle-canvas {
+  background-image: radial-gradient(circle, rgba(251, 250, 247, 0.08) 1px, transparent 1.4px);
+}
+
 html.doodle-skin h1,
 html.doodle-skin .ztdl-h1 {
   font-family: var(--font-shantell), "Shantell Sans", "Figtree", cursive, sans-serif;
@@ -36,11 +48,44 @@ html.doodle-skin .ztdl-h1 {
   position: relative;
 }
 
-html.doodle-skin .doodle-card {
+/*
+ * Rough borders: the element's own border is transparent and a ::before
+ * draws the wobbly outline through the SVG displacement filter.
+ */
+html.doodle-skin .doodle-card,
+html.doodle-skin .doodle-panel,
+html.doodle-skin .doodle-btn {
   position: relative;
-  border-radius: var(--doodle-sketch-radius) !important;
-  border: 2px solid var(--theme-light-text-500, var(--doodle-ink)) !important;
+  isolation: isolate;
+  border-color: transparent !important;
   box-shadow: none !important;
+}
+
+html.doodle-skin .doodle-card::before,
+html.doodle-skin .doodle-panel::before,
+html.doodle-skin .doodle-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 2px solid var(--doodle-line);
+  border-radius: var(--doodle-sketch-radius);
+  pointer-events: none;
+  filter: url(#doodle-rough);
+}
+
+html.doodle-skin .doodle-btn::before {
+  border-color: currentColor;
+  border-width: 1.75px;
+}
+
+html.doodle-skin.dark,
+.dark html.doodle-skin {
+  --doodle-line: var(--theme-dark-text-500, var(--doodle-paper));
+}
+
+html.doodle-skin .doodle-card {
+  border-radius: var(--doodle-sketch-radius) !important;
   transform: rotate(-0.6deg);
   transition: transform 200ms var(--doodle-ease);
   background-color: var(--theme-light-background-400, #ffffff) !important;
@@ -48,12 +93,20 @@ html.doodle-skin .doodle-card {
 
 html.doodle-skin.dark .doodle-card,
 .dark html.doodle-skin .doodle-card {
-  border-color: var(--theme-dark-text-500, var(--doodle-paper)) !important;
   background-color: var(--theme-dark-background-400, #252422) !important;
 }
 
 html.doodle-skin .doodle-card:hover {
   transform: rotate(0deg);
+}
+
+html.doodle-skin .doodle-panel {
+  border-radius: var(--doodle-sketch-radius) !important;
+}
+
+/* Alerts keep their coloured meaning on the sketched outline. */
+html.doodle-skin .doodle-alert::before {
+  border-color: var(--doodle-coral);
 }
 
 html.doodle-skin .doodle-btn {
@@ -62,8 +115,7 @@ html.doodle-skin .doodle-btn {
   font-variation-settings: "INFM" 60;
   transition:
     transform 160ms var(--doodle-ease),
-    background-color 160ms var(--doodle-ease),
-    border-color 160ms var(--doodle-ease);
+    background-color 160ms var(--doodle-ease);
 }
 
 html.doodle-skin .doodle-btn:hover:not(:disabled) {
@@ -74,31 +126,136 @@ html.doodle-skin .doodle-btn:active:not(:disabled) {
   transform: scale(0.97);
 }
 
-html.doodle-skin input,
-html.doodle-skin textarea,
-html.doodle-skin select {
+/* Dark disabled buttons were nearly invisible; give them a readable graphite. */
+html.doodle-skin.dark .doodle-btn:disabled,
+.dark html.doodle-skin .doodle-btn:disabled {
+  color: #8b867c;
+  opacity: 1;
+}
+
+html.doodle-skin.dark .doodle-btn:disabled::before,
+.dark html.doodle-skin .doodle-btn:disabled::before {
+  border-color: #8b867c;
+}
+
+/* Identity-provider buttons: same sketch border, a warm highlight on hover. */
+html.doodle-skin .doodle-idp-btn:hover:not(:disabled) {
+  background-color: rgba(255, 216, 200, 0.45);
+}
+
+html.doodle-skin.dark .doodle-idp-btn:hover:not(:disabled),
+.dark html.doodle-skin .doodle-idp-btn:hover:not(:disabled) {
+  background-color: rgba(217, 227, 255, 0.12);
+}
+
+/* Width and shape only, so error and focus border colours still apply. */
+html.doodle-skin .doodle-input {
+  border-width: 1.5px !important;
   border-radius: 10px 4px 12px 5px / 5px 12px 4px 10px !important;
 }
 
-.doodle-decor {
-  pointer-events: none;
+html.doodle-skin .doodle-row {
+  transition: transform 160ms var(--doodle-ease);
+}
+
+html.doodle-skin .doodle-row:hover {
+  transform: rotate(-0.5deg);
+}
+
+html.doodle-skin .doodle-input:focus-visible {
+  outline: 2px dashed var(--theme-light-primary-500, var(--doodle-pen));
+  outline-offset: 3px;
+}
+
+html.doodle-skin .doodle-label {
+  font-family: var(--font-shantell), "Shantell Sans", "Figtree", cursive, sans-serif;
+  font-variation-settings: "INFM" 40;
+}
+
+html.doodle-skin input[type="checkbox"].doodle-checkbox {
+  border: 1.5px solid var(--doodle-graphite) !important;
+  border-radius: 5px 2px 6px 3px / 3px 6px 2px 5px !important;
+}
+
+/* Language and theme controls. */
+html.doodle-skin .doodle-pill {
+  border: 1.5px solid var(--doodle-line);
+  border-radius: 999px 14px 999px 12px / 14px 999px 12px 999px;
+}
+
+html.doodle-skin .doodle-seg {
+  border-radius: 12px 4px 14px 6px / 6px 14px 4px 12px;
+}
+
+html.doodle-skin .doodle-seg-active {
+  outline: 2px dashed var(--doodle-line);
+  outline-offset: -5px;
+}
+
+/* Scribble underline for links inside cards. */
+html.doodle-skin .doodle-card a:not(.doodle-btn):not(.doodle-idp-btn) {
+  text-decoration: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='6' viewBox='0 0 12 6'%3E%3Cpath d='M0 3Q3 0 6 3T12 3' fill='none' stroke='%23e0603f' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: left bottom;
+  background-size: 12px 6px;
+  padding-bottom: 5px;
+}
+
+/* Washi tape strips pinned to the card. */
+.doodle-tape {
   position: absolute;
-  z-index: 1;
+  z-index: 2;
+  width: 5.5rem;
+  height: 1.4rem;
+  pointer-events: none;
+  background-color: rgba(255, 216, 200, 0.75);
+  background-image: repeating-linear-gradient(45deg, transparent 0 6px, rgba(255, 255, 255, 0.35) 6px 8px);
+  clip-path: polygon(3% 0, 97% 0, 100% 25%, 96% 50%, 100% 75%, 97% 100%, 3% 100%, 0 75%, 4% 50%, 0 25%);
+}
+
+html.doodle-skin.dark .doodle-tape,
+.dark html.doodle-skin .doodle-tape {
+  background-color: rgba(217, 227, 255, 0.4);
+}
+
+/* Scene doodles: colour follows Console primary; the rough filter gives them a hand-drawn edge. */
+.doodle-tone-blue {
   color: var(--theme-light-primary-500, var(--doodle-pen));
 }
 
-html.doodle-skin.dark .doodle-decor,
-.dark html.doodle-skin .doodle-decor {
-  color: var(--theme-dark-primary-500, var(--doodle-sky));
-}
-
-.doodle-decor--coral {
+.doodle-tone-coral {
   color: var(--doodle-coral);
 }
 
-.doodle-decor svg {
+.doodle-tone-ink {
+  color: var(--theme-light-text-500, var(--doodle-ink));
+}
+
+.dark .doodle-tone-blue {
+  color: var(--theme-dark-primary-500, var(--doodle-sky));
+}
+
+.dark .doodle-tone-ink {
+  color: var(--theme-dark-text-500, var(--doodle-paper));
+}
+
+.doodle-scene-item svg {
   overflow: visible;
   filter: url(#doodle-rough);
+}
+
+/* The cat PNG has an opaque white field: multiply drops it on light cards, invert+screen on dark ones. */
+.doodle-cat {
+  mix-blend-mode: multiply;
+}
+
+.dark .doodle-cat {
+  mix-blend-mode: screen;
+}
+
+.dark .doodle-cat img {
+  filter: invert(1) hue-rotate(180deg);
 }
 
 .doodle-squiggle {
@@ -117,18 +274,10 @@ html.doodle-skin.dark .doodle-decor,
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .doodle-boil {
-    animation: doodle-boil 450ms steps(3) infinite;
-  }
-
   .doodle-draw path {
     stroke-dasharray: 1;
     stroke-dashoffset: 1;
     animation: doodle-draw 900ms var(--doodle-ease) forwards;
-  }
-
-  .doodle-twinkle {
-    animation: doodle-twinkle 2.6s ease-in-out infinite;
   }
 
   .doodle-float {
@@ -136,36 +285,9 @@ html.doodle-skin.dark .doodle-decor,
   }
 }
 
-@keyframes doodle-boil {
-  0% {
-    filter: url(#doodle-rough);
-  }
-  33% {
-    filter: url(#doodle-rough-2);
-  }
-  66% {
-    filter: url(#doodle-rough-3);
-  }
-  100% {
-    filter: url(#doodle-rough);
-  }
-}
-
 @keyframes doodle-draw {
   to {
     stroke-dashoffset: 0;
-  }
-}
-
-@keyframes doodle-twinkle {
-  0%,
-  100% {
-    transform: scale(1) rotate(0deg);
-    opacity: 0.85;
-  }
-  50% {
-    transform: scale(1.15) rotate(12deg);
-    opacity: 1;
   }
 }
 

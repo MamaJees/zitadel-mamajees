@@ -1,6 +1,8 @@
 import "@/styles/globals.scss";
 
 import { BackgroundWrapper } from "@/components/background-wrapper";
+import { DoodleScene } from "@/components/doodle/doodle-scene";
+import { RoughFilters } from "@/components/doodle/rough-filters";
 import { LanguageProvider } from "@/components/language-provider";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { Skeleton } from "@/components/skeleton";
@@ -58,13 +60,15 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html className={`doodle-skin ${lato.className} ${figtree.variable} ${shantell.variable}`} suppressHydrationWarning>
       <head />
       <body className={figtree.className}>
+        <RoughFilters />
         <ThemeProvider>
           <Tooltip.Provider>
             <Suspense
               fallback={
                 <BackgroundWrapper
-                  className={`bg-background-light-600 dark:bg-background-dark-600 relative flex min-h-screen flex-col justify-center`}
+                  className={`doodle-canvas bg-background-light-500 dark:bg-background-dark-500 relative flex min-h-screen flex-col justify-center`}
                 >
+                  <DoodleScene />
                   <div className="relative mx-auto w-full max-w-[440px] py-8">
                     <Skeleton>
                       <div className="h-40"></div>
@@ -78,9 +82,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             >
               <LanguageProvider>
                 <BackgroundWrapper
-                  className={`bg-background-light-600 dark:bg-background-dark-600 relative flex min-h-screen flex-col justify-center`}
+                  className={`doodle-canvas bg-background-light-500 dark:bg-background-dark-500 relative flex min-h-screen flex-col justify-center`}
                 >
-                  <div className="relative mx-auto w-full max-w-[1100px] py-8">
+                  <DoodleScene />
+                  <div className="relative mx-auto w-full max-w-[1100px] pt-24 pb-28 lg:py-8">
                     <div>{children}</div>
                     <div className="mx-auto flex max-w-[440px] flex-row items-center justify-end space-x-4 px-4 py-4 md:max-w-full md:px-8">
                       <LanguageSwitcher languages={languages} />
