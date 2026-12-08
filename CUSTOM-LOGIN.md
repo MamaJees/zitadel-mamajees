@@ -8,9 +8,17 @@ Thin sketchbook skin on ZITADEL Login V2 (`apps/login`). Upstream auth logic sta
 |------|------|
 | `apps/login/src/styles/doodle-skin.scss` | Sketch chrome (tilt, rough radius, fonts, motion) |
 | `apps/login/src/components/doodle/` | Original sun / moon / stars / cats / squiggle SVGs |
-| `scripts/sync-login-upstream.sh` | Merge upstream tag + rebuild login image |
+| `scripts/sync-login-upstream.sh` | Merge upstream tag into **custom-login-dev** + rebuild image |
+| `scripts/promote-custom-login.sh` | Fast-forward **custom-login** ← **custom-login-dev** after testing |
 
-Branch: `custom-login` (cut from tag `v4.16.0`). Remotes: `upstream` = `zitadel/zitadel`, `origin` = [MamaJees/zitadel-mamajees](https://github.com/MamaJees/zitadel-mamajees).
+### Branches
+
+| Branch | Role |
+|--------|------|
+| `custom-login` | Stable / deploy. Do **not** run upstream merges here. |
+| `custom-login-dev` | Integration. Sync script merges release tags here (merge commits OK). |
+
+Baseline: tag `v4.16.0`. Remotes: `upstream` = `zitadel/zitadel`, `origin` = [MamaJees/zitadel-mamajees](https://github.com/MamaJees/zitadel-mamajees).
 
 ## Build & deploy on this host
 
@@ -36,10 +44,13 @@ Then recreate only the login service. Stock `zitadel-api` stays `ghcr.io/zitadel
 ## Sync a newer ZITADEL release
 
 ```bash
-./scripts/sync-login-upstream.sh vX.Y.Z 1
+./scripts/sync-login-upstream.sh vX.Y.Z 1   # merges into custom-login-dev + builds image
+# test the image against staging / compose
+./scripts/promote-custom-login.sh          # ff custom-login to match custom-login-dev
+git push origin custom-login custom-login-dev
 ```
 
-Resolve conflicts (prefer keeping doodle files under `apps/login/src/styles/doodle-skin.scss` and `apps/login/src/components/doodle/`), then point compose at the printed image tag.
+Resolve conflicts on `custom-login-dev` (keep doodle files under `apps/login/src/styles/doodle-skin.scss` and `apps/login/src/components/doodle/`).
 
 ## Theme
 

@@ -5,12 +5,13 @@
 | | |
 |---|---|
 | Upstream | Official ZITADEL IAM (API stays stock) |
-| Custom surface | Login UI only (`apps/login`) on branch `custom-login` |
+| Custom surface | Login UI only (`apps/login`) |
+| Branches | `custom-login` = stable deploy; `custom-login-dev` = upstream sync / testing |
 | Baseline tag | `v4.16.0` (keep login image in sync with `ZITADEL_VERSION`) |
 | Branding | Console logo / colors / fonts / theme mode still apply at runtime — no redeploy to change brand tokens |
 | Look | Sketchbook chrome: rough edges, squiggles, Figtree + Shantell Sans; **light** = sun + cats; **dark** = moon, stars + cats |
 | Flutter | System browser / Custom Tab + PKCE (no in-app BFF) |
-| Sync | `./scripts/sync-login-upstream.sh vX.Y.Z` then rebuild `zitadel-login:vX.Y.Z-custom.N` |
+| Sync | `./scripts/sync-login-upstream.sh vX.Y.Z` on **dev** → test → `./scripts/promote-custom-login.sh` |
 | Details | See [CUSTOM-LOGIN.md](./CUSTOM-LOGIN.md) |
 
 ```bash
