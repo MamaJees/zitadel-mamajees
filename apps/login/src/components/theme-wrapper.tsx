@@ -107,10 +107,8 @@ export const ThemeWrapper = ({ children, branding }: Props) => {
           }
           setNextTheme("dark");
           break;
-        case ThemeMode.AUTO:
-        case ThemeMode.UNSPECIFIED:
+        // AUTO/UNSPECIFIED: leave next-themes alone so the user's switcher choice persists in localStorage.
         default:
-          setNextTheme("system");
           break;
       }
     }
