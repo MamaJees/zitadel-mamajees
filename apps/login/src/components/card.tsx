@@ -56,6 +56,7 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
       <div
         ref={ref}
         className={clsx(
+          "doodle-card",
           actualBackground,
           actualCardStyling,
           actualPadding,

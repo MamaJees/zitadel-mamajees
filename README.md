@@ -1,3 +1,32 @@
+# MamaJees ZITADEL — Custom Login UI fork
+
+**Fork of [zitadel/zitadel](https://github.com/zitadel/zitadel)** maintained by [MamaJees](https://github.com/MamaJees/zitadel-mamajees) for a doodle / sketchbook Login V2 skin.
+
+| | |
+|---|---|
+| Upstream | Official ZITADEL IAM (API stays stock) |
+| Custom surface | Login UI only (`apps/login`) on branch `custom-login` |
+| Baseline tag | `v4.16.0` (keep login image in sync with `ZITADEL_VERSION`) |
+| Branding | Console logo / colors / fonts / theme mode still apply at runtime — no redeploy to change brand tokens |
+| Look | Sketchbook chrome: rough edges, squiggles, Figtree + Shantell Sans; **light** = sun + cats; **dark** = moon, stars + cats |
+| Flutter | System browser / Custom Tab + PKCE (no in-app BFF) |
+| Sync | `./scripts/sync-login-upstream.sh vX.Y.Z` then rebuild `zitadel-login:vX.Y.Z-custom.N` |
+| Details | See [CUSTOM-LOGIN.md](./CUSTOM-LOGIN.md) |
+
+```bash
+# Build the custom login image (example)
+cd /home/server/ssd-raid/zitadel-mamajees   # or your clone
+export npm_config_prefix="$HOME/.local/npm-global"
+export NX_CLOUD_DISABLED=true
+pnpm install --frozen-lockfile
+pnpm nx run @zitadel/login:build --skip-nx-cache
+docker build -t zitadel-login:v4.16.0-custom.1 apps/login
+```
+
+Point compose at that image with `ZITADEL_LOGIN_IMAGE=zitadel-login:v4.16.0-custom.1`. Stock `zitadel-api` remains `ghcr.io/zitadel/zitadel:<tag>`.
+
+---
+
 <p align="center">
     <img src="./apps/docs/public/img/logos/zitadel-logo-dark@2x.png#gh-light-mode-only" alt="ZITADEL Logo" max-height="200px" width="auto" />
     <img src="./apps/docs/public/img/logos/zitadel-logo-light@2x.png#gh-dark-mode-only" alt="ZITADEL Logo" max-height="200px" width="auto" />

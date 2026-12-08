@@ -1,6 +1,7 @@
 "use client";
 
 import { Logo } from "@/components/logo";
+import { DoodleDecorations, HeadingSquiggle } from "@/components/doodle/doodle-decorations";
 import { useResponsiveLayout } from "@/lib/theme-hooks";
 import { BrandingSettings } from "@zitadel/proto/zitadel/settings/v2/branding_settings_pb";
 import React, { Children, ReactNode } from "react";
@@ -50,6 +51,7 @@ export function DynamicTheme({
 
             return (
               <div className="relative mx-auto w-full max-w-[1100px] px-8 py-4">
+                <DoodleDecorations />
                 <Card>
                   <div className="flex min-h-[400px]">
                     {/* Left side: First child + branding */}
@@ -71,6 +73,7 @@ export function DynamicTheme({
                             {/* Apply larger styling to the content */}
                             <div className="space-y-6 [&_h1]:text-left [&_h1]:text-4xl [&_h1]:leading-tight [&_h1]:text-gray-900 [&_h1]:lg:text-4xl [&_h1]:dark:text-white [&_p]:text-left [&_p]:leading-relaxed [&_p]:text-gray-700 [&_p]:dark:text-gray-300">
                               {leftContent}
+                              <HeadingSquiggle />
                             </div>
                           </div>
                         )}
@@ -97,6 +100,7 @@ export function DynamicTheme({
 
             return (
               <div className="relative mx-auto w-full max-w-[440px] px-4 py-4">
+                <DoodleDecorations />
                 <Card>
                   <div className="mx-auto flex flex-col items-center space-y-8">
                     <div className="relative flex flex-row items-center justify-center">
@@ -113,7 +117,10 @@ export function DynamicTheme({
                     {hasMultipleChildren ? (
                       <>
                         {/* Title and description - center aligned */}
-                        <div className="mb-4 flex w-full flex-col items-center text-center">{titleContent}</div>
+                        <div className="mb-4 flex w-full flex-col items-center text-center">
+                          {titleContent}
+                          <HeadingSquiggle />
+                        </div>
 
                         {/* Form content - left aligned */}
                         <div className="w-full">{formContent}</div>

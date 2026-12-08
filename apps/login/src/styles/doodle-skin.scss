@@ -1,0 +1,180 @@
+/* Sketchbook doodle chrome. Console branding still drives --theme-* via setTheme(). */
+
+:root {
+  --doodle-paper: #fbfaf7;
+  --doodle-paper-deep: #f3f0e9;
+  --doodle-ink: #1f1d1a;
+  --doodle-graphite: #57534c;
+  --doodle-pen: #2b4fc9;
+  --doodle-coral: #e0603f;
+  --doodle-peach: #ffd8c8;
+  --doodle-sky: #d9e3ff;
+  --doodle-ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --doodle-sketch-radius: 18px 6px 22px 8px / 8px 22px 6px 18px;
+}
+
+html.doodle-skin {
+  font-family: var(--zitadel-font-family, var(--font-figtree), "Figtree", "Lato", ui-sans-serif, system-ui, sans-serif);
+}
+
+html.doodle-skin body {
+  background-color: var(--theme-light-background-500, var(--doodle-paper));
+  color: var(--theme-light-text-500, var(--doodle-ink));
+}
+
+html.doodle-skin.dark body,
+.dark html.doodle-skin body {
+  background-color: var(--theme-dark-background-500, #1a1917);
+  color: var(--theme-dark-text-500, var(--doodle-paper));
+}
+
+html.doodle-skin h1,
+html.doodle-skin .ztdl-h1 {
+  font-family: var(--font-shantell), "Shantell Sans", "Figtree", cursive, sans-serif;
+  font-variation-settings: "INFM" 60;
+  letter-spacing: -0.01em;
+  position: relative;
+}
+
+html.doodle-skin .doodle-card {
+  position: relative;
+  border-radius: var(--doodle-sketch-radius) !important;
+  border: 2px solid var(--theme-light-text-500, var(--doodle-ink)) !important;
+  box-shadow: none !important;
+  transform: rotate(-0.6deg);
+  transition: transform 200ms var(--doodle-ease);
+  background-color: var(--theme-light-background-400, #ffffff) !important;
+}
+
+html.doodle-skin.dark .doodle-card,
+.dark html.doodle-skin .doodle-card {
+  border-color: var(--theme-dark-text-500, var(--doodle-paper)) !important;
+  background-color: var(--theme-dark-background-400, #252422) !important;
+}
+
+html.doodle-skin .doodle-card:hover {
+  transform: rotate(0deg);
+}
+
+html.doodle-skin .doodle-btn {
+  border-radius: var(--doodle-sketch-radius) !important;
+  font-family: var(--font-shantell), "Shantell Sans", "Figtree", cursive, sans-serif;
+  font-variation-settings: "INFM" 60;
+  transition:
+    transform 160ms var(--doodle-ease),
+    background-color 160ms var(--doodle-ease),
+    border-color 160ms var(--doodle-ease);
+}
+
+html.doodle-skin .doodle-btn:hover:not(:disabled) {
+  transform: rotate(-1deg);
+}
+
+html.doodle-skin .doodle-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+html.doodle-skin input,
+html.doodle-skin textarea,
+html.doodle-skin select {
+  border-radius: 10px 4px 12px 5px / 5px 12px 4px 10px !important;
+}
+
+.doodle-decor {
+  pointer-events: none;
+  position: absolute;
+  z-index: 1;
+  color: var(--theme-light-primary-500, var(--doodle-pen));
+}
+
+html.doodle-skin.dark .doodle-decor,
+.dark html.doodle-skin .doodle-decor {
+  color: var(--theme-dark-primary-500, var(--doodle-sky));
+}
+
+.doodle-decor--coral {
+  color: var(--doodle-coral);
+}
+
+.doodle-decor svg {
+  overflow: visible;
+  filter: url(#doodle-rough);
+}
+
+.doodle-squiggle {
+  display: block;
+  margin: 0.35rem auto 0;
+  width: min(12rem, 70%);
+  color: var(--doodle-coral);
+}
+
+.doodle-squiggle path {
+  stroke: currentColor;
+  stroke-width: 2.25;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .doodle-boil {
+    animation: doodle-boil 450ms steps(3) infinite;
+  }
+
+  .doodle-draw path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: doodle-draw 900ms var(--doodle-ease) forwards;
+  }
+
+  .doodle-twinkle {
+    animation: doodle-twinkle 2.6s ease-in-out infinite;
+  }
+
+  .doodle-float {
+    animation: doodle-float 3.6s ease-in-out infinite;
+  }
+}
+
+@keyframes doodle-boil {
+  0% {
+    filter: url(#doodle-rough);
+  }
+  33% {
+    filter: url(#doodle-rough-2);
+  }
+  66% {
+    filter: url(#doodle-rough-3);
+  }
+  100% {
+    filter: url(#doodle-rough);
+  }
+}
+
+@keyframes doodle-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes doodle-twinkle {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.15) rotate(12deg);
+    opacity: 1;
+  }
+}
+
+@keyframes doodle-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}

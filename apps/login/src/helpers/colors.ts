@@ -30,17 +30,18 @@ export type ColorMap = {
   [_key in MapName]: Color[];
 };
 
-export const DARK_PRIMARY = "#eeeeee";
-export const PRIMARY = "#5469d4";
+// Sketchbook defaults when Console branding is unset. Console colors still win via setTheme().
+export const DARK_PRIMARY = "#d9e3ff";
+export const PRIMARY = "#2b4fc9";
 
-export const DARK_WARN = "#ff3b5b";
-export const WARN = "#cd3d56";
+export const DARK_WARN = "#ff7a5c";
+export const WARN = "#e0603f";
 
-export const DARK_BACKGROUND = "#252526";
-export const BACKGROUND = "#fafafa";
+export const DARK_BACKGROUND = "#1a1917";
+export const BACKGROUND = "#fbfaf7";
 
-export const DARK_TEXT = "#ffffff";
-export const TEXT = "#000000";
+export const DARK_TEXT = "#fbfaf7";
+export const TEXT = "#1f1d1a";
 
 export type LabelPolicyColors = {
   backgroundColor: string;

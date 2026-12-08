@@ -1,0 +1,62 @@
+# Custom doodle Login UI
+
+Thin sketchbook skin on ZITADEL Login V2 (`apps/login`). Upstream auth logic stays; Console branding (logo, colors, font, theme mode, texts, policies, IdPs) still applies at runtime — no redeploy to change brand tokens.
+
+## Layout
+
+| Path | Role |
+|------|------|
+| `apps/login/src/styles/doodle-skin.scss` | Sketch chrome (tilt, rough radius, fonts, motion) |
+| `apps/login/src/components/doodle/` | Original sun / moon / stars / cats / squiggle SVGs |
+| `scripts/sync-login-upstream.sh` | Merge upstream tag + rebuild login image |
+
+Branch: `custom-login` (cut from tag `v4.16.0`). Remotes: `upstream` = `zitadel/zitadel`, `origin` = [MamaJees/zitadel-mamajees](https://github.com/MamaJees/zitadel-mamajees).
+
+## Build & deploy on this host
+
+```bash
+cd /home/server/ssd-raid/zitadel-mamajees
+export npm_config_prefix="$HOME/.local/npm-global"   # avoid broken global prefix on this host
+export NX_CLOUD_DISABLED=true
+corepack enable
+pnpm install --frozen-lockfile
+pnpm nx run @zitadel/login:build --skip-nx-cache
+docker build -t zitadel-login:v4.16.0-custom.1 apps/login
+```
+
+In `zitadel-compose/.env`:
+
+```env
+ZITADEL_VERSION=v4.16.0
+ZITADEL_LOGIN_IMAGE=zitadel-login:v4.16.0-custom.1
+```
+
+Then recreate only the login service. Stock `zitadel-api` stays `ghcr.io/zitadel/zitadel:${ZITADEL_VERSION}`. Bump API and login together from the same upstream tag.
+
+## Sync a newer ZITADEL release
+
+```bash
+./scripts/sync-login-upstream.sh vX.Y.Z 1
+```
+
+Resolve conflicts (prefer keeping doodle files under `apps/login/src/styles/doodle-skin.scss` and `apps/login/src/components/doodle/`), then point compose at the printed image tag.
+
+## Theme
+
+- **Light:** paper background, sun + cats, coral squiggle under headings.
+- **Dark:** moon + stars + cats.
+- Console light/dark/auto and logo/colors override defaults.
+- `prefers-reduced-motion: reduce` disables boil/draw/float.
+
+## Flutter (system browser PKCE)
+
+No BFF. Use a **Native** app in Console:
+
+1. Redirect URI: custom scheme (RFC 8252), e.g. `com.example.app:/callback` (plus `http://localhost:...` only with Dev Mode).
+2. Authorization Code + PKCE; enable refresh token if you need silent renew.
+3. Open login with system browser / Custom Tabs (`flutter_web_auth_2` / `oidc`), not an embedded WebView of the IdP.
+4. Users see this branded Login UI, then return to the app via the redirect.
+
+## Out of scope
+
+Native in-app Session API BFF, copying thedoodlelibrary assets, changing Traefik or `zitadel-api`.
