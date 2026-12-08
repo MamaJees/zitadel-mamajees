@@ -8,7 +8,7 @@ export function DoodleDecorations() {
     <>
       <span aria-hidden className="doodle-tape -top-3 left-6 -rotate-6" />
       <span aria-hidden className="doodle-tape right-8 -bottom-3 rotate-3" />
-      <AnimatedCat className="absolute z-10 -top-14 right-0 h-24 w-24 md:-top-6 md:-right-6 md:h-40 md:w-40 xl:-right-20 xl:h-44 xl:w-44" />
+      <AnimatedCat className="absolute -top-14 right-0 z-10 h-24 w-24 md:-top-6 md:-right-6 md:h-40 md:w-40 xl:-right-20 xl:h-44 xl:w-44" />
     </>
   );
 }
