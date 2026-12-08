@@ -189,3 +189,22 @@ export const Ruler = icon(
 export const Cloud = icon(<path d="M18 44h30a10 10 0 0 0 2-19.8A14 14 0 0 0 22 20a11 11 0 0 0-4 24z" />);
 
 export const Spiral = icon(<path d="M32 32c0-4 4-6 7-4 5 3 5 10 0 14-7 5-17 3-21-5-5-10-1-22 10-26 12-5 26 2 29 15" />);
+
+export const Fingerprint = icon(
+  <>
+    <path d="M16 32c0-10 7-18 16-18s16 8 16 18c0 8-2 14-6 20" />
+    <path d="M22 32c0-6 4.5-11 10-11s10 5 10 11c0 7-2 12-6 18" />
+    <path d="M28 32c0-3 2-5 4-5s4 2 4 5c0 6-2 12-6 18" />
+    <path d="M18 44c2-4 3-8 3-12" />
+  </>,
+);
+
+export const PasswordKey = icon(
+  <>
+    <rect x="8" y="20" width="48" height="24" rx="6" />
+    <circle cx="20" cy="32" r="2.5" fill="currentColor" />
+    <circle cx="32" cy="32" r="2.5" fill="currentColor" />
+    <circle cx="44" cy="32" r="2.5" fill="currentColor" />
+    <path d="M50 14v36M46 14h8M46 50h8" />
+  </>,
+);

@@ -169,6 +169,10 @@ html.doodle-skin .doodle-row:hover {
   transform: rotate(-0.5deg);
 }
 
+html.doodle-skin .doodle-row svg {
+  filter: url(#doodle-rough);
+}
+
 /* Selected auth-method tile: thicker primary-colored rough border. */
 html.doodle-skin .doodle-tile-active::before {
   border-color: var(--theme-light-primary-500, var(--doodle-pen));
