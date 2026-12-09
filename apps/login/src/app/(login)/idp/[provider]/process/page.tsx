@@ -1,5 +1,6 @@
 import { DynamicTheme } from "@/components/dynamic-theme";
 import { IdpProcessHandler } from "@/components/idp-process-handler";
+import { Translated } from "@/components/translated";
 import { getServiceConfig } from "@/lib/service-url";
 import { getBrandingSettings, getDefaultOrg } from "@/lib/zitadel";
 import { Organization } from "@zitadel/proto/zitadel/org/v2/org_pb";
@@ -40,17 +41,28 @@ export default async function ProcessPage(props: {
 
   return (
     <DynamicTheme branding={branding}>
-      <IdpProcessHandler
-        provider={provider}
-        id={id}
-        token={token}
-        requestId={requestId}
-        organization={organization}
-        link={link}
-        sessionId={linkToSessionId}
-        linkFingerprint={linkFingerprint}
-        postErrorRedirectUrl={postErrorRedirectUrl}
-      />
+      <div className="flex flex-col space-y-4">
+        <h1>
+          <Translated i18nKey="title" namespace="idp" />
+        </h1>
+        <p className="ztdl-p">
+          <Translated i18nKey="description" namespace="idp" />
+        </p>
+      </div>
+
+      <div className="w-full">
+        <IdpProcessHandler
+          provider={provider}
+          id={id}
+          token={token}
+          requestId={requestId}
+          organization={organization}
+          link={link}
+          sessionId={linkToSessionId}
+          linkFingerprint={linkFingerprint}
+          postErrorRedirectUrl={postErrorRedirectUrl}
+        />
+      </div>
     </DynamicTheme>
   );
 }

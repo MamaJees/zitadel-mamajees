@@ -14,6 +14,7 @@ import { Alert, AlertType } from "./alert";
 import { AutoSubmitForm } from "./auto-submit-form";
 import { BackButton } from "./back-button";
 import { Button, ButtonVariants } from "./button";
+import { DoodleFieldCompanion } from "./doodle/doodle-field-companion";
 import { TextInput } from "./input";
 import { PasswordComplexity } from "./password-complexity";
 import { Spinner } from "./spinner";
@@ -175,72 +176,76 @@ export function SetPasswordForm({
     <>
       {samlData && <AutoSubmitForm url={samlData.url} fields={samlData.fields} />}
       <form className="w-full">
-        <div className="mb-4 grid grid-cols-1 gap-4 pt-4">
-          {codeRequired && (
-            <Alert type={AlertType.INFO}>
-              <div className="flex flex-row">
-                <span className="mr-auto flex-1 text-left">
-                  <Translated i18nKey="set.noCodeReceived" namespace="password" />
-                </span>
-                <button
-                  aria-label="Resend OTP Code"
-                  disabled={loading}
-                  type="button"
-                  className="text-primary-light-500 hover:text-primary-light-400 dark:text-primary-dark-500 hover:dark:text-primary-dark-400 ml-4 cursor-pointer disabled:cursor-default disabled:text-gray-400 dark:disabled:text-gray-700"
-                  onClick={() => {
-                    resendCode();
-                  }}
-                  data-testid="resend-button"
-                >
-                  <Translated i18nKey="set.resend" namespace="password" />
-                </button>
+        <DoodleFieldCompanion loginName={loginName} lookAwayOnReveal>
+          <div className="mb-4 grid grid-cols-1 gap-4 pt-4">
+            {codeRequired && (
+              <Alert type={AlertType.INFO}>
+                <div className="flex flex-row">
+                  <span className="mr-auto flex-1 text-left">
+                    <Translated i18nKey="set.noCodeReceived" namespace="password" />
+                  </span>
+                  <button
+                    aria-label="Resend OTP Code"
+                    disabled={loading}
+                    type="button"
+                    className="text-primary-light-500 hover:text-primary-light-400 dark:text-primary-dark-500 hover:dark:text-primary-dark-400 ml-4 cursor-pointer disabled:cursor-default disabled:text-gray-400 dark:disabled:text-gray-700"
+                    onClick={() => {
+                      resendCode();
+                    }}
+                    data-testid="resend-button"
+                  >
+                    <Translated i18nKey="set.resend" namespace="password" />
+                  </button>
+                </div>
+              </Alert>
+            )}
+            {codeRequired && (
+              <div>
+                <TextInput
+                  type="text"
+                  autoFocus
+                  required
+                  {...register("code", {
+                    required: t("set.required.code"),
+                  })}
+                  label={t("set.labels.code")}
+                  autoComplete="one-time-code"
+                  error={errors.code?.message as string}
+                  data-testid="code-text-input"
+                />
               </div>
-            </Alert>
-          )}
-          {codeRequired && (
+            )}
             <div>
               <TextInput
-                type="text"
-                autoFocus
+                type="password"
+                autoComplete="new-password"
+                autoFocus={!codeRequired}
                 required
-                {...register("code", {
-                  required: t("set.required.code"),
+                revealable
+                {...register("password", {
+                  required: t("set.required.newPassword"),
                 })}
-                label={t("set.labels.code")}
-                autoComplete="one-time-code"
-                error={errors.code?.message as string}
-                data-testid="code-text-input"
+                label={t("set.labels.newPassword")}
+                error={errors.password?.message as string}
+                data-testid="password-set-text-input"
               />
             </div>
-          )}
-          <div>
-            <TextInput
-              type="password"
-              autoComplete="new-password"
-              autoFocus={!codeRequired}
-              required
-              {...register("password", {
-                required: t("set.required.newPassword"),
-              })}
-              label={t("set.labels.newPassword")}
-              error={errors.password?.message as string}
-              data-testid="password-set-text-input"
-            />
+            <div>
+              <TextInput
+                type="password"
+                required
+                autoComplete="new-password"
+                revealable
+                {...register("confirmPassword", {
+                  required: t("set.required.confirmPassword"),
+                })}
+                label={t("set.labels.confirmPassword")}
+                error={errors.confirmPassword?.message as string}
+                data-testid="password-set-confirm-text-input"
+              />
+            </div>
           </div>
-          <div>
-            <TextInput
-              type="password"
-              required
-              autoComplete="new-password"
-              {...register("confirmPassword", {
-                required: t("set.required.confirmPassword"),
-              })}
-              label={t("set.labels.confirmPassword")}
-              error={errors.confirmPassword?.message as string}
-              data-testid="password-set-confirm-text-input"
-            />
-          </div>
-        </div>
+        </DoodleFieldCompanion>
 
         {passwordComplexitySettings && (
           <PasswordComplexity

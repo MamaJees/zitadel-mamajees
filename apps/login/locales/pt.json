@@ -1,7 +1,7 @@
 {
   "common": {
     "back": "Voltar",
-    "title": "Entrar com Zitadel"
+    "title": "Entrar com MamaJee's"
   },
   "accounts": {
     "title": "Contas",
@@ -318,7 +318,7 @@
       "description": "Forneça e-mail, nome e sobrenome para se cadastrar."
     },
     "title": "Cadastrar",
-    "description": "Crie sua conta Zitadel.",
+    "description": "Crie sua conta MamaJee's.",
     "noMethodAvailableWarning": "Nenhum método de autenticação disponível. Por favor, entre em contato com o administrador.",
     "selectMethod": "Selecione o método de autenticação desejado",
     "agreeTo": "Para se cadastrar, você deve concordar com os termos e condições",
@@ -437,7 +437,7 @@
     "request": {
       "title": "{appName} deseja se conectar",
       "description": "{appName} terá acesso a:",
-      "disclaimer": "Ao clicar em Permitir, você autoriza {appName} e Zitadel a usar suas informações de acordo com seus respectivos termos de serviço e políticas de privacidade. Você pode revogar este acesso a qualquer momento.",
+      "disclaimer": "Ao clicar em Permitir, você autoriza {appName} e MamaJee's a usar suas informações de acordo com seus respectivos termos de serviço e políticas de privacidade. Você pode revogar este acesso a qualquer momento.",
       "submit": "Permitir",
       "deny": "Negar"
     },
@@ -455,6 +455,8 @@
     "sessionExpired": "Sua sessão atual expirou. Por favor, faça login novamente.",
     "failedLoading": "Falha ao carregar dados. Por favor, tente novamente.",
     "tryagain": "Tentar Novamente",
-    "couldNotContinueSession": "Não foi possível continuar a sessão — informações do usuário ausentes"
+    "couldNotContinueSession": "Não foi possível continuar a sessão — informações do usuário ausentes",
+    "title": "Something went wrong",
+    "description": "An unexpected error occurred."
   }
 }

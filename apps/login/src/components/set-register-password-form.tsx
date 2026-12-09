@@ -12,6 +12,7 @@ import { Alert } from "./alert";
 import { AutoSubmitForm } from "./auto-submit-form";
 import { BackButton } from "./back-button";
 import { Button, ButtonVariants } from "./button";
+import { DoodleFieldCompanion } from "./doodle/doodle-field-companion";
 import { TextInput } from "./input";
 import { PasswordComplexity } from "./password-complexity";
 import { Spinner } from "./spinner";
@@ -101,35 +102,39 @@ export function SetRegisterPasswordForm({
     <>
       {samlData && <AutoSubmitForm url={samlData.url} fields={samlData.fields} />}
       <form className="w-full">
-        <div className="mb-4 grid grid-cols-1 gap-4 pt-4">
-          <div className="">
-            <TextInput
-              type="password"
-              autoComplete="new-password"
-              autoFocus
-              required
-              {...register("password", {
-                required: t("password.required.password"),
-              })}
-              label={t("password.labels.password")}
-              error={errors.password?.message as string}
-              data-testid="password-text-input"
-            />
+        <DoodleFieldCompanion loginName={email} lookAwayOnReveal>
+          <div className="mb-4 grid grid-cols-1 gap-4 pt-4">
+            <div className="">
+              <TextInput
+                type="password"
+                autoComplete="new-password"
+                autoFocus
+                required
+                revealable
+                {...register("password", {
+                  required: t("password.required.password"),
+                })}
+                label={t("password.labels.password")}
+                error={errors.password?.message as string}
+                data-testid="password-text-input"
+              />
+            </div>
+            <div className="">
+              <TextInput
+                type="password"
+                required
+                autoComplete="new-password"
+                revealable
+                {...register("confirmPassword", {
+                  required: t("password.required.confirmPassword"),
+                })}
+                label={t("password.labels.confirmPassword")}
+                error={errors.confirmPassword?.message as string}
+                data-testid="password-confirm-text-input"
+              />
+            </div>
           </div>
-          <div className="">
-            <TextInput
-              type="password"
-              required
-              autoComplete="new-password"
-              {...register("confirmPassword", {
-                required: t("password.required.confirmPassword"),
-              })}
-              label={t("password.labels.confirmPassword")}
-              error={errors.confirmPassword?.message as string}
-              data-testid="password-confirm-text-input"
-            />
-          </div>
-        </div>
+        </DoodleFieldCompanion>
 
         {passwordComplexitySettings && (
           <PasswordComplexity

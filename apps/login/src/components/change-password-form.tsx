@@ -14,6 +14,7 @@ import { Alert } from "./alert";
 import { AutoSubmitForm } from "./auto-submit-form";
 import { BackButton } from "./back-button";
 import { Button, ButtonVariants } from "./button";
+import { DoodleFieldCompanion } from "./doodle/doodle-field-companion";
 import { TextInput } from "./input";
 import { PasswordComplexity } from "./password-complexity";
 import { Spinner } from "./spinner";
@@ -124,48 +125,53 @@ export function ChangePasswordForm({ passwordComplexitySettings, sessionId, logi
     <>
       {samlData && <AutoSubmitForm url={samlData.url} fields={samlData.fields} />}
       <form className="w-full">
-        <div className="mb-4 grid grid-cols-1 gap-4 pt-4">
-          <div className="">
-            <TextInput
-              type="password"
-              autoComplete="current-password"
-              autoFocus
-              required
-              {...register("currentPassword", {
-                required: t("change.required.currentPassword"),
-              })}
-              label={t("change.labels.currentPassword")}
-              error={errors.currentPassword?.message as string}
-              data-testid="password-change-current-text-input"
-            />
+        <DoodleFieldCompanion loginName={loginName} lookAwayOnReveal>
+          <div className="mb-4 grid grid-cols-1 gap-4 pt-4">
+            <div className="">
+              <TextInput
+                type="password"
+                autoComplete="current-password"
+                autoFocus
+                required
+                revealable
+                {...register("currentPassword", {
+                  required: t("change.required.currentPassword"),
+                })}
+                label={t("change.labels.currentPassword")}
+                error={errors.currentPassword?.message as string}
+                data-testid="password-change-current-text-input"
+              />
+            </div>
+            <div className="">
+              <TextInput
+                type="password"
+                autoComplete="new-password"
+                required
+                revealable
+                {...register("password", {
+                  required: t("change.required.newPassword"),
+                })}
+                label={t("change.labels.newPassword")}
+                error={errors.password?.message as string}
+                data-testid="password-change-text-input"
+              />
+            </div>
+            <div className="">
+              <TextInput
+                type="password"
+                required
+                autoComplete="new-password"
+                revealable
+                {...register("confirmPassword", {
+                  required: t("change.required.confirmPassword"),
+                })}
+                label={t("change.labels.confirmPassword")}
+                error={errors.confirmPassword?.message as string}
+                data-testid="password-change-confirm-text-input"
+              />
+            </div>
           </div>
-          <div className="">
-            <TextInput
-              type="password"
-              autoComplete="new-password"
-              required
-              {...register("password", {
-                required: t("change.required.newPassword"),
-              })}
-              label={t("change.labels.newPassword")}
-              error={errors.password?.message as string}
-              data-testid="password-change-text-input"
-            />
-          </div>
-          <div className="">
-            <TextInput
-              type="password"
-              required
-              autoComplete="new-password"
-              {...register("confirmPassword", {
-                required: t("change.required.confirmPassword"),
-              })}
-              label={t("change.labels.confirmPassword")}
-              error={errors.confirmPassword?.message as string}
-              data-testid="password-change-confirm-text-input"
-            />
-          </div>
-        </div>
+        </DoodleFieldCompanion>
 
         {passwordComplexitySettings && (
           <PasswordComplexity

@@ -1,7 +1,7 @@
 {
   "common": {
     "back": "Indietro",
-    "title": "Accedi con Zitadel"
+    "title": "Accedi con MamaJee's"
   },
   "accounts": {
     "title": "Account",
@@ -318,7 +318,7 @@
       "description": "Inserisci i tuoi dati per registrarti."
     },
     "title": "Registrati",
-    "description": "Crea il tuo account Zitadel.",
+    "description": "Crea il tuo account MamaJee's.",
     "noMethodAvailableWarning": "Nessun metodo di autenticazione disponibile. Contatta l'amministratore di sistema per assistenza.",
     "selectMethod": "Seleziona il metodo con cui desideri autenticarti",
     "agreeTo": "Per registrarti devi accettare i termini e le condizioni",
@@ -438,7 +438,7 @@
     "request": {
       "title": "{appName} desidera connettersi:",
       "description": "{appName} avrà accesso a:",
-      "disclaimer": "Cliccando su Consenti, autorizzi {appName} e Zitadel a utilizzare le tue informazioni in conformità con i rispettivi termini di servizio e politiche sulla privacy. Puoi revocare questo accesso in qualsiasi momento.",
+      "disclaimer": "Cliccando su Consenti, autorizzi {appName} e MamaJee's a utilizzare le tue informazioni in conformità con i rispettivi termini di servizio e politiche sulla privacy. Puoi revocare questo accesso in qualsiasi momento.",
       "submit": "Consenti",
       "deny": "Nega"
     },
@@ -456,6 +456,8 @@
     "sessionExpired": "La tua sessione attuale è scaduta. Effettua nuovamente l'accesso.",
     "failedLoading": "Impossibile caricare i dati. Riprova.",
     "tryagain": "Riprova",
-    "couldNotContinueSession": "Impossibile continuare con la sessione - informazioni utente mancanti"
+    "couldNotContinueSession": "Impossibile continuare con la sessione - informazioni utente mancanti",
+    "title": "Something went wrong",
+    "description": "An unexpected error occurred."
   }
 }

@@ -69,7 +69,12 @@ export default async function Page(props: { searchParams: Promise<Record<string 
   if (!loginSettings) {
     return (
       <DynamicTheme branding={branding}>
-        <div className="mx-auto flex max-w-sm flex-col space-y-4 pt-4">
+        <div className="flex flex-col space-y-4">
+          <h1>
+            <Translated i18nKey="set.title" namespace="password" />
+          </h1>
+        </div>
+        <div className="w-full">
           <Alert>
             <Translated i18nKey="errors.couldNotGetLoginSettings" namespace="loginname" />
           </Alert>

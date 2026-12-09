@@ -14,6 +14,7 @@ import { Alert } from "./alert";
 import { AutoSubmitForm } from "./auto-submit-form";
 import { Button, ButtonVariants } from "./button";
 import { CopyToClipboard } from "./copy-to-clipboard";
+import { DoodleFieldCompanion } from "./doodle/doodle-field-companion";
 import { TextInput } from "./input";
 import { Spinner } from "./spinner";
 import { Translated } from "./translated";
@@ -115,13 +116,16 @@ export function TotpRegister({ uri, loginName, sessionId, requestId, organizatio
           </div>
           <form className="w-full">
             <div className="">
-              <TextInput
-                type="text"
-                autoFocus
-                {...register("code", { required: t("set.required.code") })}
-                label={t("set.labels.code")}
-                data-testid="code-text-input"
-              />
+              <DoodleFieldCompanion loginName={loginName || sessionId || "otp-set"}>
+                <TextInput
+                  type="text"
+                  autoFocus
+                  {...register("code", { required: t("set.required.code") })}
+                  label={t("set.labels.code")}
+                  autoComplete="one-time-code"
+                  data-testid="code-text-input"
+                />
+              </DoodleFieldCompanion>
             </div>
 
             {error && (

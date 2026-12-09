@@ -1,7 +1,7 @@
 {
   "common": {
     "back": "Zurück",
-    "title": "Anmelden mit Zitadel"
+    "title": "Anmelden mit MamaJee's"
   },
   "accounts": {
     "title": "Konten",
@@ -318,7 +318,7 @@
       "description": "Einige Daten fehlen. Bitte überprüfen Sie Ihre Eingaben."
     },
     "title": "Registrieren",
-    "description": "Erstellen Sie Ihr Zitadel-Konto.",
+    "description": "Erstellen Sie Ihr MamaJee's-Konto.",
     "noMethodAvailableWarning": "Keine Authentifizierungsmethode verfügbar. Bitte wenden Sie sich an den Administrator.",
     "selectMethod": "Wählen Sie die Methode, mit der Sie sich authentifizieren möchten",
     "agreeTo": "Um sich zu registrieren, müssen Sie den Nutzungsbedingungen zustimmen",
@@ -456,6 +456,8 @@
     "sessionExpired": "Ihre aktuelle Sitzung ist abgelaufen. Bitte melden Sie sich erneut an.",
     "failedLoading": "Daten konnten nicht geladen werden. Bitte versuchen Sie es erneut.",
     "tryagain": "Erneut versuchen",
-    "couldNotContinueSession": "Sitzung konnte nicht fortgesetzt werden - fehlende Benutzerinformationen"
+    "couldNotContinueSession": "Sitzung konnte nicht fortgesetzt werden - fehlende Benutzerinformationen",
+    "title": "Something went wrong",
+    "description": "An unexpected error occurred."
   }
 }

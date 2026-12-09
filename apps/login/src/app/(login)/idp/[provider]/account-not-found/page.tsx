@@ -34,19 +34,19 @@ export default async function Page(props: { searchParams: Promise<Record<string 
 
   return (
     <DynamicTheme branding={branding}>
-      <div className="flex flex-col items-center space-y-4">
+      <div className="flex flex-col space-y-4">
         <h1>
           <Translated i18nKey="accountNotFound.title" namespace="idp" />
         </h1>
         <p className="ztdl-p">
           <Translated i18nKey="accountNotFound.description" namespace="idp" />
         </p>
+      </div>
 
-        <div className="w-full">
-          <Alert type={AlertType.INFO}>
-            <Translated i18nKey="accountNotFound.info" namespace="idp" />
-          </Alert>
-        </div>
+      <div className="w-full space-y-4">
+        <Alert type={AlertType.INFO}>
+          <Translated i18nKey="accountNotFound.info" namespace="idp" />
+        </Alert>
 
         {postErrorRedirectUrl && (
           <Link href={postErrorRedirectUrl}>

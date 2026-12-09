@@ -1,7 +1,7 @@
 {
   "common": {
     "back": "Geri",
-    "title": "Zitadel ile Giriş"
+    "title": "MamaJee's ile Giriş"
   },
   "accounts": {
     "title": "Hesaplar",
@@ -318,7 +318,7 @@
       "description": "Kayıt olmak için e-posta, ad ve soyadı sağlayın."
     },
     "title": "Kayıt",
-    "description": "Zitadel hesabınızı oluşturun.",
+    "description": "MamaJee's hesabınızı oluşturun.",
     "noMethodAvailableWarning": "Kullanılabilir kimlik doğrulama yöntemi yok. Lütfen yöneticinizle iletişime geçin.",
     "selectMethod": "Kimlik doğrulaması yapmak istediğiniz yöntemi seçin",
     "agreeTo": "Kayıt olmak için şartları ve koşulları kabul etmelisiniz",
@@ -438,7 +438,7 @@
     "request": {
       "title": "{appName} bağlanmak istiyor",
       "description": "{appName} şunlara erişim sahibi olacak:",
-      "disclaimer": "İzin Ver'e tıklayarak, {appName} ve Zitadel'in bilgilerinizi kendi hizmet şartları ve gizlilik politikalarına uygun olarak kullanmasına izin vermiş olursunuz. Bu erişimi istediğiniz zaman iptal edebilirsiniz.",
+      "disclaimer": "İzin Ver'e tıklayarak, {appName} ve MamaJee's'in bilgilerinizi kendi hizmet şartları ve gizlilik politikalarına uygun olarak kullanmasına izin vermiş olursunuz. Bu erişimi istediğiniz zaman iptal edebilirsiniz.",
       "submit": "İzin Ver",
       "deny": "Reddet"
     },
@@ -456,6 +456,8 @@
     "sessionExpired": "Mevcut oturumunuzun süresi doldu. Lütfen tekrar giriş yapın.",
     "failedLoading": "Veri yüklenemedi. Lütfen tekrar deneyin.",
     "tryagain": "Tekrar Dene",
-    "couldNotContinueSession": "Oturuma devam edilemedi - kullanıcı bilgileri eksik"
+    "couldNotContinueSession": "Oturuma devam edilemedi - kullanıcı bilgileri eksik",
+    "title": "Something went wrong",
+    "description": "An unexpected error occurred."
   }
 }

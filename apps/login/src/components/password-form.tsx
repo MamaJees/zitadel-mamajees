@@ -13,6 +13,7 @@ import { Alert, AlertType } from "./alert";
 import { AutoSubmitForm } from "./auto-submit-form";
 import { BackButton } from "./back-button";
 import { Button, ButtonVariants } from "./button";
+import { DoodleFieldCompanion } from "./doodle/doodle-field-companion";
 import { TextInput } from "./input";
 import { Spinner } from "./spinner";
 import { Translated } from "./translated";
@@ -112,29 +113,32 @@ export function PasswordForm({ loginSettings, loginName, organization, defaultOr
     <>
       {samlData && <AutoSubmitForm url={samlData.url} fields={samlData.fields} />}
       <form className="w-full">
-        <div className={`${error && "animate-shake transform-gpu"}`}>
-          <TextInput
-            type="password"
-            autoComplete="password"
-            autoFocus
-            {...register("password", { required: t("verify.required.password") })}
-            label={t("verify.labels.password")}
-            data-testid="password-text-input"
-          />
-          {!loginSettings?.hidePasswordReset && (
-            <button
-              className="hover:text-primary-light-500 dark:hover:text-primary-dark-500 text-sm transition-all"
-              onClick={() => resetPasswordAndContinue()}
-              type="button"
-              disabled={loading}
-              data-testid="reset-button"
-            >
-              <Translated i18nKey="verify.resetPassword" namespace="password" />
-            </button>
-          )}
+        <DoodleFieldCompanion loginName={loginName} lookAwayOnReveal>
+          <div className={`${error && "animate-shake transform-gpu"}`}>
+            <TextInput
+              type="password"
+              autoComplete="password"
+              autoFocus
+              revealable
+              {...register("password", { required: t("verify.required.password") })}
+              label={t("verify.labels.password")}
+              data-testid="password-text-input"
+            />
+            {!loginSettings?.hidePasswordReset && (
+              <button
+                className="hover:text-primary-light-500 dark:hover:text-primary-dark-500 text-sm transition-all"
+                onClick={() => resetPasswordAndContinue()}
+                type="button"
+                disabled={loading}
+                data-testid="reset-button"
+              >
+                <Translated i18nKey="verify.resetPassword" namespace="password" />
+              </button>
+            )}
 
-          {loginName && <input type="hidden" name="loginName" autoComplete="username" value={loginName} />}
-        </div>
+            {loginName && <input type="hidden" name="loginName" autoComplete="username" value={loginName} />}
+          </div>
+        </DoodleFieldCompanion>
 
         {info && (
           <div className="py-4">

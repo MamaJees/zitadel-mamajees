@@ -11,6 +11,7 @@ import { useForm } from "react-hook-form";
 import { AutoSubmitForm } from "./auto-submit-form";
 import { BackButton } from "./back-button";
 import { Button, ButtonVariants } from "./button";
+import { DoodleFieldCompanion } from "./doodle/doodle-field-companion";
 import { TextInput } from "./input";
 import { Spinner } from "./spinner";
 import { Translated } from "./translated";
@@ -151,14 +152,16 @@ export function VerifyForm({ userId, loginName, organization, requestId, code, i
           </div>
         </Alert>
         <div className="mt-4">
-          <TextInput
-            type="text"
-            autoComplete="one-time-code"
-            autoFocus
-            {...register("code", { required: t("verify.required.code") })}
-            label={t("verify.labels.code")}
-            data-testid="code-text-input"
-          />
+          <DoodleFieldCompanion loginName={loginName || userId || "verify"}>
+            <TextInput
+              type="text"
+              autoComplete="one-time-code"
+              autoFocus
+              {...register("code", { required: t("verify.required.code") })}
+              label={t("verify.labels.code")}
+              data-testid="code-text-input"
+            />
+          </DoodleFieldCompanion>
         </div>
 
         {error && (

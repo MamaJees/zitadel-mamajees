@@ -1,0 +1,1 @@
+Branded doodle-login captures from the live MamaJee’s Login V2 UI (`devzitadel.mamajees.com`). Form values are dummy placeholders for documentation. Session-gated steps may show branded error/empty states when no real session exists.
