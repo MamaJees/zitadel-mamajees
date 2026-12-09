@@ -358,3 +358,83 @@ html.doodle-skin.dark .doodle-tape,
     transform: translateY(-6px);
   }
 }
+
+/* —— Doodle blob avatars / gaze faces —— */
+.doodle-blob-avatar,
+.doodle-gaze-face {
+  filter: url(#doodle-rough);
+}
+
+.doodle-blob-badge {
+  border: 1.5px solid var(--doodle-ink);
+  box-shadow: 1px 1px 0 rgba(31, 29, 26, 0.15);
+}
+
+html.doodle-skin.dark .doodle-blob-badge,
+.dark html.doodle-skin .doodle-blob-badge {
+  border-color: var(--doodle-paper);
+}
+
+.doodle-gaze-caption {
+  min-height: 1rem;
+  margin-top: 0.15rem;
+  font-family: var(--font-shantell), "Shantell Sans", cursive, sans-serif;
+}
+
+.doodle-field-companion {
+  width: 100%;
+}
+
+.doodle-reveal-btn {
+  position: absolute;
+  right: 8px;
+  bottom: 22px;
+  z-index: 20;
+  transform: translateY(50%);
+  font-size: 11px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: var(--doodle-graphite);
+  background: transparent;
+  border: none;
+  padding: 2px 4px;
+}
+
+.doodle-reveal-btn:hover {
+  color: var(--doodle-pen);
+}
+
+html.doodle-skin.dark .doodle-reveal-btn,
+.dark html.doodle-skin .doodle-reveal-btn {
+  color: #c4bfb6;
+}
+
+html.doodle-skin.dark .doodle-reveal-btn:hover,
+.dark html.doodle-skin .doodle-reveal-btn:hover {
+  color: var(--doodle-sky);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .doodle-blob-avatar .doodle-blob-body,
+  .doodle-gaze-face .doodle-blob-body {
+    animation: doodle-boil 520ms steps(3) infinite;
+  }
+
+  .doodle-blob-avatar .doodle-blob-eyes,
+  .doodle-gaze-face:not(.doodle-gaze-sleepy) .doodle-blob-eyes {
+    animation: doodle-blink 4.8s ease-in-out infinite;
+  }
+}
+
+@keyframes doodle-blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  94%,
+  96% {
+    transform: scaleY(0.12);
+  }
+}

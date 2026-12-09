@@ -1,6 +1,7 @@
 import "@/styles/globals.scss";
 
 import { BackgroundWrapper } from "@/components/background-wrapper";
+import { DoodleCursors } from "@/components/doodle/doodle-cursors";
 import { DoodleScene } from "@/components/doodle/doodle-scene";
 import { RoughFilters } from "@/components/doodle/rough-filters";
 import { LanguageProvider } from "@/components/language-provider";
@@ -61,6 +62,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <head />
       <body className={figtree.className}>
         <RoughFilters />
+        <DoodleCursors />
         <ThemeProvider>
           <Tooltip.Provider>
             <Suspense
@@ -97,6 +99,14 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             </Suspense>
           </Tooltip.Provider>
         </ThemeProvider>
+        <a
+          href="https://www.sharyap.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="fixed right-3 bottom-2 z-40 text-[11px] text-black/45 underline-offset-2 transition-colors hover:text-black/80 hover:underline dark:text-white/45 dark:hover:text-white/80"
+        >
+          cursors by shar
+        </a>
       </body>
     </html>
   );

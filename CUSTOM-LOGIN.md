@@ -7,7 +7,8 @@ Thin sketchbook skin on ZITADEL Login V2 (`apps/login`). Upstream auth logic sta
 | Path | Role |
 |------|------|
 | `apps/login/src/styles/doodle-skin.scss` | Sketch chrome (tilt, rough radius, fonts, motion) |
-| `apps/login/src/components/doodle/` | Original sun / moon / stars / cats / squiggle SVGs |
+| `apps/login/src/components/doodle/` | Original sun / moon / stars / cats / squiggle SVGs + cursor style injector |
+| `apps/login/src/assets/cursors/shar-mouse-outlined/` | Sharlene Yap's "Mousey Cursor" (outlined) pack, attributed to [sharyap.com](https://www.sharyap.com/) in the UI |
 | `scripts/sync-login-upstream.sh` | Merge upstream tag into **custom-login-dev** + rebuild image |
 | `scripts/promote-custom-login.sh` | Fast-forward **custom-login** ← **custom-login-dev** after testing |
 
@@ -29,14 +30,14 @@ export NX_CLOUD_DISABLED=true
 corepack enable
 pnpm install --frozen-lockfile
 pnpm nx run @zitadel/login:build --skip-nx-cache
-docker build -t zitadel-login:v4.16.0-custom.1 apps/login
+docker build -t zitadel-login:v4.16.0-custom.3 apps/login
 ```
 
 In `zitadel-compose/.env`:
 
 ```env
 ZITADEL_VERSION=v4.16.0
-ZITADEL_LOGIN_IMAGE=zitadel-login:v4.16.0-custom.1
+ZITADEL_LOGIN_IMAGE=zitadel-login:v4.16.0-custom.3
 ```
 
 Then recreate only the login service. Stock `zitadel-api` stays `ghcr.io/zitadel/zitadel:${ZITADEL_VERSION}`. Bump API and login together from the same upstream tag.
@@ -58,6 +59,7 @@ Resolve conflicts on `custom-login-dev` (keep doodle files under `apps/login/src
 - **Dark:** moon + stars + cats.
 - Console light/dark/auto and logo/colors override defaults.
 - `prefers-reduced-motion: reduce` disables boil/draw/float.
+- User markers are doodle-blobs (seeded by login name). Password/OTP fields get a larger gaze face (caret follow; look-away when a password is revealed).
 
 ## Flutter (system browser PKCE)
 
