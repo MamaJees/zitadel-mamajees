@@ -9,11 +9,10 @@ const BASE = process.env.LOGIN_BASE_URL || "https://devzitadel.mamajees.com/ui/v
 const DUMMY_LOGIN = "jane.doe@mamajees.example";
 const DUMMY_PASS = "DummyPassw0rd!";
 const DUMMY_OTP = "123456";
-const DUMMY_NAME = "Jane Doe";
 
 async function settle(page) {
   await page.waitForTimeout(800);
-  await page.evaluate(() => document.fonts?.ready).catch(() => { });
+  await page.evaluate(() => document.fonts?.ready).catch(() => {});
 }
 
 async function shot(page, name) {
@@ -63,7 +62,9 @@ async function main() {
   await page.evaluate(() => {
     try {
       localStorage.setItem("theme", "light");
-    } catch { }
+    } catch {
+      // ignore private-mode / blocked storage
+    }
   });
   await gotoSafe(page, "/loginname");
   await fillFirst(page, ['input[name="loginName"]', 'input[name="loginname"]', "input[type=text]"], DUMMY_LOGIN);

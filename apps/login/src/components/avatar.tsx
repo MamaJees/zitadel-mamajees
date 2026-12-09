@@ -62,12 +62,5 @@ export function Avatar({ size = "base", name, loginName, imageUrl, shadow }: Ava
     );
   }
 
-  return (
-    <DoodleBlobAvatar
-      loginName={loginName}
-      name={name}
-      size={size}
-      className={shadow ? "shadow" : ""}
-    />
-  );
+  return <DoodleBlobAvatar loginName={loginName} name={name} size={size} className={shadow ? "shadow" : ""} />;
 }

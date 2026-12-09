@@ -1,16 +1,16 @@
-import curCrosshair from "@/assets/cursors/shar-mouse-outlined/005_shar-mouse_crosshair.png";
-import curDResize1 from "@/assets/cursors/shar-mouse-outlined/011_shar-mouse_d-resize1.png";
-import curDResize2 from "@/assets/cursors/shar-mouse-outlined/012_shar-mouse_d-resize2.png";
-import curHResize from "@/assets/cursors/shar-mouse-outlined/010_shar-mouse_h-resize.png";
-import curHelp from "@/assets/cursors/shar-mouse-outlined/002_shar-mouse_help.png";
-import curLink from "@/assets/cursors/shar-mouse-outlined/015_shar-mouse_link-select.png";
-import curMove from "@/assets/cursors/shar-mouse-outlined/013_shar-mouse_move.png";
 import curNormal from "@/assets/cursors/shar-mouse-outlined/001_shar-mouse_normal.png";
+import curHelp from "@/assets/cursors/shar-mouse-outlined/002_shar-mouse_help.png";
 import curProgress from "@/assets/cursors/shar-mouse-outlined/003_shar-mouse_progress.png";
+import curWait from "@/assets/cursors/shar-mouse-outlined/004_shar-mouse_wait.png";
+import curCrosshair from "@/assets/cursors/shar-mouse-outlined/005_shar-mouse_crosshair.png";
 import curText from "@/assets/cursors/shar-mouse-outlined/006_shar-mouse_text.png";
 import curUnavailable from "@/assets/cursors/shar-mouse-outlined/008_shar-mouse_unavailable.png";
 import curVResize from "@/assets/cursors/shar-mouse-outlined/009_shar-mouse_v-resize.png";
-import curWait from "@/assets/cursors/shar-mouse-outlined/004_shar-mouse_wait.png";
+import curHResize from "@/assets/cursors/shar-mouse-outlined/010_shar-mouse_h-resize.png";
+import curDResize1 from "@/assets/cursors/shar-mouse-outlined/011_shar-mouse_d-resize1.png";
+import curDResize2 from "@/assets/cursors/shar-mouse-outlined/012_shar-mouse_d-resize2.png";
+import curMove from "@/assets/cursors/shar-mouse-outlined/013_shar-mouse_move.png";
+import curLink from "@/assets/cursors/shar-mouse-outlined/015_shar-mouse_link-select.png";
 
 /**
  * Injects Sharlene Yap's "Mousey Cursor" (outlined) across `html.doodle-skin`.

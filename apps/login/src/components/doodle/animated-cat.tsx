@@ -6,7 +6,6 @@ export function AnimatedCat({ className = "" }: { className?: string }) {
   return (
     <picture className={`doodle-cat pointer-events-none ${className}`} aria-hidden>
       <source srcSet={catStatic.src} media="(prefers-reduced-motion: reduce)" />
-      {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={catAnimated.src}
         alt=""

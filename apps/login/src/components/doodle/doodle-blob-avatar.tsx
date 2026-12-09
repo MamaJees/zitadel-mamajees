@@ -47,7 +47,14 @@ export function DoodleBlobAvatar({ loginName, name, size = "base", className = "
       aria-hidden
     >
       <svg viewBox="0 0 64 64" width={px} height={px} className="doodle-blob-svg overflow-visible">
-        <path d={traits.path} fill={fill} stroke={stroke} strokeWidth={2.25} strokeLinejoin="round" className="doodle-blob-body" />
+        <path
+          d={traits.path}
+          fill={fill}
+          stroke={stroke}
+          strokeWidth={2.25}
+          strokeLinejoin="round"
+          className="doodle-blob-body"
+        />
         {traits.cheek && (
           <>
             <circle cx={leftX - 4} cy={eyeY + 8} r={2.2} fill={dark ? "#e0603f66" : "#e0603f55"} />
@@ -70,7 +77,7 @@ export function DoodleBlobAvatar({ loginName, name, size = "base", className = "
       </svg>
       {badge && size !== "large" && (
         <span
-          className="doodle-blob-badge absolute -right-0.5 -bottom-0.5 flex h-3.5 min-w-3.5 items-center justify-center rounded-sm px-0.5 text-[8px] font-bold uppercase leading-none"
+          className="doodle-blob-badge absolute -right-0.5 -bottom-0.5 flex h-3.5 min-w-3.5 items-center justify-center rounded-sm px-0.5 text-[8px] leading-none font-bold uppercase"
           style={{ background: stroke, color: fill }}
         >
           {initials(name, loginName).slice(0, 2)}

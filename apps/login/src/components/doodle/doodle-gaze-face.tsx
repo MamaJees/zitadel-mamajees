@@ -43,7 +43,14 @@ export function DoodleGazeFace({
       aria-hidden
     >
       <svg viewBox="0 0 64 64" width={size} height={size} className="doodle-blob-svg overflow-visible">
-        <path d={traits.path} fill={fill} stroke={stroke} strokeWidth={2.4} strokeLinejoin="round" className="doodle-blob-body" />
+        <path
+          d={traits.path}
+          fill={fill}
+          stroke={stroke}
+          strokeWidth={2.4}
+          strokeLinejoin="round"
+          className="doodle-blob-body"
+        />
         {traits.cheek && (
           <>
             <circle cx={leftX - 5} cy={eyeY + 9} r={2.6} fill={dark ? "#e0603f66" : "#e0603f55"} />

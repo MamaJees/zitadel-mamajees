@@ -30,13 +30,7 @@ function isTrackable(el: EventTarget | null): el is HTMLInputElement {
  * Large doodle face above a field cluster. Tracks caret while focused,
  * pointer otherwise; sleepy when a revealable password is shown.
  */
-export function DoodleFieldCompanion({
-  loginName,
-  children,
-  lookAwayOnReveal = false,
-  size = 112,
-  className = "",
-}: Props) {
+export function DoodleFieldCompanion({ loginName, children, lookAwayOnReveal = false, size = 112, className = "" }: Props) {
   const rootRef = useRef<HTMLDivElement>(null);
   const { faceRef, lookAt, offset } = useDoodleGaze();
   const [focused, setFocused] = useState(false);

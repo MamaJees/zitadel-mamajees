@@ -16,7 +16,15 @@ export function caretAt(input: HTMLInputElement): { x: number; y: number } | nul
   const cs = getComputedStyle(input);
   const mirror = document.createElement("span");
   mirror.style.cssText = "position:absolute;top:0;left:-9999px;visibility:hidden;white-space:pre";
-  for (const p of ["fontFamily", "fontSize", "fontWeight", "fontStyle", "fontVariant", "letterSpacing", "textTransform"] as const) {
+  for (const p of [
+    "fontFamily",
+    "fontSize",
+    "fontWeight",
+    "fontStyle",
+    "fontVariant",
+    "letterSpacing",
+    "textTransform",
+  ] as const) {
     mirror.style[p] = cs[p];
   }
   mirror.textContent = input.type === "password" ? MASK.repeat(i) : input.value.slice(0, i);
@@ -46,7 +54,10 @@ function prefersReducedMotion(): boolean {
 export function useDoodleGaze(travel = TRAVEL) {
   const faceRef = useRef<HTMLDivElement | null>(null);
   const targetRef = useRef<GazeTarget>("pointer");
-  const pointerRef = useRef({ x: typeof window !== "undefined" ? window.innerWidth / 2 : 0, y: typeof window !== "undefined" ? window.innerHeight / 2 : 0 });
+  const pointerRef = useRef({
+    x: typeof window !== "undefined" ? window.innerWidth / 2 : 0,
+    y: typeof window !== "undefined" ? window.innerHeight / 2 : 0,
+  });
   const [offset, setOffset] = useState({ x: 0, y: 0 });
   // Start false so first frames aren't skipped; effect corrects for reduced-motion users
   const reduced = useRef(false);
