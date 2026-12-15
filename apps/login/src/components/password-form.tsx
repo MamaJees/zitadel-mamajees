@@ -1,8 +1,8 @@
 "use client";
 
+import { SketchFieldCompanion } from "@/components/sketchbook";
 import { handleServerActionResponse } from "@/lib/client-utils";
 import { resetPassword, sendPassword } from "@/lib/server/password";
-import { SketchFieldCompanion } from "@/components/sketchbook";
 import { create } from "@zitadel/client";
 import { ChecksSchema } from "@zitadel/proto/zitadel/session/v2/session_service_pb";
 import { LoginSettings } from "@zitadel/proto/zitadel/settings/v2/login_settings_pb";

@@ -1,0 +1,102 @@
+/* Login-only polish on top of @mamajees/sketchbook utilities. */
+
+html.sketch-skin .sketch-btn {
+  font-family: var(--font-display);
+  font-variation-settings: "INFM" 60;
+  transition:
+    transform 160ms var(--sketch-ease),
+    background-color 160ms var(--sketch-ease);
+}
+
+html.sketch-skin .sketch-btn:hover:not(:disabled) {
+  transform: rotate(-1deg);
+}
+
+html.sketch-skin .sketch-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+html.sketch-skin.dark .sketch-btn:disabled,
+.dark html.sketch-skin .sketch-btn:disabled {
+  color: #8b867c;
+  opacity: 1;
+}
+
+html.sketch-skin.dark .sketch-btn:disabled::before,
+.dark html.sketch-skin .sketch-btn:disabled::before {
+  border-color: #8b867c;
+}
+
+html.sketch-skin .sketch-input {
+  border-width: 1.5px !important;
+  border-radius: 10px 4px 12px 5px / 5px 12px 4px 10px !important;
+  background-color: var(--sketch-card) !important;
+  color: var(--sketch-ink);
+}
+
+html.sketch-skin .sketch-input:focus-visible {
+  outline: 2px dashed var(--sketch-accent);
+  outline-offset: 3px;
+}
+
+html.sketch-skin .sketch-focus {
+  outline: 2px dashed var(--sketch-accent);
+  outline-offset: 3px;
+}
+
+html.sketch-skin .sketch-focus::before {
+  border-color: var(--sketch-accent);
+  border-width: 2.5px;
+}
+
+html.sketch-skin .font-hand {
+  font-family: var(--font-display);
+  font-variation-settings: "INFM" 40;
+}
+
+html.sketch-skin .sketch-card a:not(.sketch-btn):not(.scribble-link) {
+  text-decoration: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='6' viewBox='0 0 12 6'%3E%3Cpath d='M0 3Q3 0 6 3T12 3' fill='none' stroke='%23e0603f' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: 0 100%;
+  background-size: 12px 6px;
+  padding-bottom: 0.15em;
+}
+
+.sketch-cat {
+  filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.08));
+}
+
+.dark .sketch-cat {
+  filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.35));
+}
+
+.dark .sketch-cat img {
+  filter: brightness(1.05) contrast(1.05);
+}
+
+.sketch-scene-item svg {
+  filter: url(#rough);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sketch-float {
+    animation: sketch-login-float 3.6s ease-in-out infinite;
+  }
+}
+
+@keyframes sketch-login-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sketch-float {
+    animation: none;
+  }
+}

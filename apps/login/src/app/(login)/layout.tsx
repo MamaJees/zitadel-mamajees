@@ -3,13 +3,14 @@ import "@/styles/globals.scss";
 import { BackgroundWrapper } from "@/components/background-wrapper";
 import { LanguageProvider } from "@/components/language-provider";
 import { LanguageSwitcher } from "@/components/language-switcher";
+import { LoginSketchScene } from "@/components/login-sketch-scene";
 import { Skeleton } from "@/components/skeleton";
+import { DoodlatarRoughFilters, RoughFilters, SketchAnimateProvider, SketchCursors } from "@/components/sketchbook";
 import { ThemeProvider } from "@/components/theme-provider";
 import ThemeSwitch from "@/components/theme-switch";
 import { LANGS, getLanguage } from "@/lib/i18n";
 import { getServiceConfig } from "@/lib/service-url";
 import { getAllowedLanguages } from "@/lib/zitadel";
-import { RoughFilters, SketchAnimateProvider, SketchCursors, SketchScene } from "@/components/sketchbook";
 import * as Tooltip from "@radix-ui/react-tooltip";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
@@ -42,6 +43,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <head />
       <body className="font-body">
         <RoughFilters />
+        <DoodlatarRoughFilters />
         <SketchCursors />
         <ThemeProvider>
           <SketchAnimateProvider animate>
@@ -51,7 +53,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                   <BackgroundWrapper
                     className={`sketch-canvas bg-background-light-500 dark:bg-background-dark-500 relative flex min-h-dvh flex-col justify-center overflow-x-hidden`}
                   >
-                    <SketchScene />
+                    <LoginSketchScene />
                     <div className="relative mx-auto w-full max-w-[440px] py-8">
                       <Skeleton>
                         <div className="h-40"></div>
@@ -67,7 +69,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                   <BackgroundWrapper
                     className={`sketch-canvas bg-background-light-500 dark:bg-background-dark-500 relative flex min-h-dvh flex-col justify-center overflow-x-hidden`}
                   >
-                    <SketchScene />
+                    <LoginSketchScene />
                     <div className="relative mx-auto w-full max-w-[1100px] pt-14 pb-14 lg:py-8">
                       <div>{children}</div>
                       <div className="mx-auto flex max-w-[440px] flex-row items-center justify-end space-x-4 px-4 py-4 md:max-w-full md:px-8">

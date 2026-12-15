@@ -1,8 +1,9 @@
 "use client";
 
+import { AnimatedCat } from "@/components/animated-cat";
 import { Logo } from "@/components/logo";
-import { useResponsiveLayout } from "@/lib/theme-hooks";
 import { Squiggle, WashiTape } from "@/components/sketchbook";
+import { useResponsiveLayout } from "@/lib/theme-hooks";
 import { BrandingSettings } from "@zitadel/proto/zitadel/settings/v2/branding_settings_pb";
 import React, { Children, ReactNode } from "react";
 import { Card } from "./card";
@@ -13,6 +14,7 @@ function SketchDecorations() {
     <>
       <WashiTape className="-top-3 left-6 -rotate-6" />
       <WashiTape className="right-8 -bottom-3 rotate-3" />
+      <AnimatedCat className="absolute -top-14 right-0 z-10 h-24 w-24 md:-top-6 md:-right-6 md:h-40 md:w-40 xl:-right-20 xl:h-44 xl:w-44" />
     </>
   );
 }

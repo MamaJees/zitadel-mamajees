@@ -4,8 +4,9 @@ import "@/styles/globals.scss";
 
 import { Button } from "@/components/button";
 import { DynamicTheme } from "@/components/dynamic-theme";
+import { LoginSketchScene } from "@/components/login-sketch-scene";
+import { DoodlatarRoughFilters, RoughFilters, SketchAnimateProvider } from "@/components/sketchbook";
 import { ThemeProvider } from "@/components/theme-provider";
-import { RoughFilters, SketchAnimateProvider, SketchScene } from "@/components/sketchbook";
 
 export default function GlobalError({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   return (
@@ -13,10 +14,11 @@ export default function GlobalError({ error, reset }: { error: Error & { digest?
     <html className="sketch-skin font-body" suppressHydrationWarning>
       <body className="font-body">
         <RoughFilters />
+        <DoodlatarRoughFilters />
         <ThemeProvider>
           <SketchAnimateProvider animate>
             <div className="sketch-canvas bg-background-light-500 dark:bg-background-dark-500 relative flex min-h-dvh flex-col justify-center overflow-x-hidden">
-              <SketchScene />
+              <LoginSketchScene />
               <div className="relative mx-auto w-full max-w-[1100px] pt-14 pb-14 lg:py-8">
                 <DynamicTheme branding={undefined}>
                   <div className="flex flex-col space-y-4">

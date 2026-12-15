@@ -6,8 +6,10 @@ Thin sketchbook skin on ZITADEL Login V2 (`apps/login`), powered by [`@mamajees/
 
 | Path | Role |
 |------|------|
-| `@mamajees/sketchbook` | Design system: tokens, fonts, sketch utilities, RoughFilters, SketchCursors, SketchScene, gaze companions, doodlatar avatars |
-| `apps/login/src/styles/globals.scss` | Imports sketchbook `fonts.css` / `theme.css` / `utilities.css` (+ doodlatar CSS) |
+| `@mamajees/sketchbook` | Design system: tokens, fonts, sketch utilities, RoughFilters, SketchCursors, gaze companions, doodlatar avatars, food doodle icons |
+| `apps/login/src/components/login-sketch-scene.tsx` | Login food-scatter scene built from sketchbook icons |
+| `apps/login/src/assets/doodles/` | Cool-cat APNG (not in the npm package) |
+| `apps/login/src/styles/globals.scss` | Imports sketchbook CSS + thin `login-sketch.scss` polish |
 | `scripts/sync-login-upstream.sh` | Merge upstream tag into **custom-login-dev** + rebuild image |
 | `scripts/promote-custom-login.sh` | Fast-forward **custom-login** ← **custom-login-dev** after testing |
 
@@ -29,14 +31,14 @@ export NX_CLOUD_DISABLED=true
 corepack enable
 pnpm install --frozen-lockfile
 pnpm nx run @zitadel/login:build --skip-nx-cache
-docker build -t zitadel-login:v4.16.0-custom.4 apps/login
+docker build -t zitadel-login:v4.16.0-custom.5 apps/login
 ```
 
 In `zitadel-compose/.env`:
 
 ```env
 ZITADEL_VERSION=v4.16.0
-ZITADEL_LOGIN_IMAGE=zitadel-login:v4.16.0-custom.4
+ZITADEL_LOGIN_IMAGE=zitadel-login:v4.16.0-custom.5
 ```
 
 Then recreate only the login service. Stock `zitadel-api` stays `ghcr.io/zitadel/zitadel:${ZITADEL_VERSION}`. Bump API and login together from the same upstream tag.

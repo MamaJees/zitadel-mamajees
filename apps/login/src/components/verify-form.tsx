@@ -1,10 +1,10 @@
 "use client";
 
 import { Alert, AlertType } from "@/components/alert";
+import { SketchFieldCompanion } from "@/components/sketchbook";
 import { handleServerActionResponse } from "@/lib/client-utils";
 import { UNKNOWN_USER_ID } from "@/lib/constants";
 import { resendVerification, sendVerification } from "@/lib/server/verify";
-import { SketchFieldCompanion } from "@/components/sketchbook";
 import { useTranslations } from "next-intl";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";

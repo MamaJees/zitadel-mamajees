@@ -1,9 +1,9 @@
 "use client";
 
+import { SketchFieldCompanion } from "@/components/sketchbook";
 import { completeFlowOrGetUrl } from "@/lib/client";
 import { handleServerActionResponse } from "@/lib/client-utils";
 import { verifyTOTP } from "@/lib/server/verify";
-import { SketchFieldCompanion } from "@/components/sketchbook";
 import { LoginSettings } from "@zitadel/proto/zitadel/settings/v2/login_settings_pb";
 import { useTranslations } from "next-intl";
 import Link from "next/link";

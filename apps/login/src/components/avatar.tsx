@@ -1,7 +1,7 @@
 "use client";
 
-import { getComponentRoundness } from "@/lib/theme";
 import { DoodleBlobAvatar } from "@/components/sketchbook";
+import { getComponentRoundness } from "@/lib/theme";
 
 interface AvatarProps {
   name: string | null | undefined;
