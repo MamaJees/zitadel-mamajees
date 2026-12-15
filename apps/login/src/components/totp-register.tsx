@@ -3,6 +3,7 @@
 import { completeFlowOrGetUrl } from "@/lib/client";
 import { handleServerActionResponse } from "@/lib/client-utils";
 import { verifyTOTP } from "@/lib/server/verify";
+import { SketchFieldCompanion } from "@/components/sketchbook";
 import { LoginSettings } from "@zitadel/proto/zitadel/settings/v2/login_settings_pb";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
@@ -14,7 +15,6 @@ import { Alert } from "./alert";
 import { AutoSubmitForm } from "./auto-submit-form";
 import { Button, ButtonVariants } from "./button";
 import { CopyToClipboard } from "./copy-to-clipboard";
-import { DoodleFieldCompanion } from "./doodle/doodle-field-companion";
 import { TextInput } from "./input";
 import { Spinner } from "./spinner";
 import { Translated } from "./translated";
@@ -116,7 +116,7 @@ export function TotpRegister({ uri, loginName, sessionId, requestId, organizatio
           </div>
           <form className="w-full">
             <div className="">
-              <DoodleFieldCompanion loginName={loginName || sessionId || "otp-set"}>
+              <SketchFieldCompanion seed={loginName || sessionId || "otp-set"}>
                 <TextInput
                   type="text"
                   autoFocus
@@ -125,7 +125,7 @@ export function TotpRegister({ uri, loginName, sessionId, requestId, organizatio
                   autoComplete="one-time-code"
                   data-testid="code-text-input"
                 />
-              </DoodleFieldCompanion>
+              </SketchFieldCompanion>
             </div>
 
             {error && (

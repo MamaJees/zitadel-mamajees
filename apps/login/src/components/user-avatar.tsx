@@ -37,7 +37,7 @@ export function UserAvatar({ loginName, displayName, showDropdown, searchParams 
 
   return (
     <div
-      className={`doodle-pill flex h-full flex-row items-center border p-[1px] dark:border-white/20 ${userAvatarRoundness}`}
+      className={`sketch-pill flex h-full flex-row items-center border p-[1px] dark:border-white/20 ${userAvatarRoundness}`}
     >
       <div>
         <Avatar size="small" name={displayName ?? loginName ?? ""} loginName={loginName ?? ""} />

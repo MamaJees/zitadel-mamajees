@@ -1,7 +1,7 @@
 "use client";
 
-import { Fingerprint, PasswordKey } from "@/components/doodle/doodle-icons";
 import { Label, Radio, RadioGroup } from "@headlessui/react";
+import { Fingerprint, KeyRound } from "@mamajees/sketchbook/icons";
 import { Translated } from "./translated";
 
 export enum AuthenticationMethod {
@@ -30,9 +30,9 @@ export function AuthenticationMethodRadio({
                 value={method}
                 data-testid={method + "-radio"}
                 className={({ focus, checked }) =>
-                  `doodle-panel doodle-row ${focus ? "doodle-tile-focus" : ""} ${
+                  `sketch sketch-hover-wash ${focus ? "sketch-focus" : ""} ${
                     checked
-                      ? "doodle-tile-active bg-background-light-400 dark:bg-background-dark-400"
+                      ? "sketch-focus bg-background-light-400 dark:bg-background-dark-400"
                       : "bg-background-light-400 dark:bg-background-dark-400"
                   } relative flex h-full flex-1 cursor-pointer rounded-lg border px-5 py-4 focus:outline-none dark:hover:bg-white/10`
                 }
@@ -45,7 +45,7 @@ export function AuthenticationMethodRadio({
                   )}
                   {method === "password" && (
                     <span className="mb-3 block h-8 w-8">
-                      <PasswordKey />
+                      <KeyRound />
                     </span>
                   )}
 

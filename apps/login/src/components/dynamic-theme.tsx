@@ -1,12 +1,21 @@
 "use client";
 
-import { DoodleDecorations, HeadingSquiggle } from "@/components/doodle/doodle-decorations";
 import { Logo } from "@/components/logo";
 import { useResponsiveLayout } from "@/lib/theme-hooks";
+import { Squiggle, WashiTape } from "@/components/sketchbook";
 import { BrandingSettings } from "@zitadel/proto/zitadel/settings/v2/branding_settings_pb";
 import React, { Children, ReactNode } from "react";
 import { Card } from "./card";
 import { ThemeWrapper } from "./theme-wrapper";
+
+function SketchDecorations() {
+  return (
+    <>
+      <WashiTape className="-top-3 left-6 -rotate-6" />
+      <WashiTape className="right-8 -bottom-3 rotate-3" />
+    </>
+  );
+}
 
 /**
  * DynamicTheme component handles layout switching between traditional top-to-bottom
@@ -51,7 +60,7 @@ export function DynamicTheme({
 
             return (
               <div className="relative mx-auto w-full max-w-[1100px] px-8 py-4">
-                <DoodleDecorations />
+                <SketchDecorations />
                 <Card>
                   <div className="flex min-h-[400px]">
                     {/* Left side: First child + branding */}
@@ -73,7 +82,7 @@ export function DynamicTheme({
                             {/* Apply larger styling to the content */}
                             <div className="space-y-6 [&_h1]:text-left [&_h1]:text-4xl [&_h1]:leading-tight [&_h1]:text-gray-900 [&_h1]:lg:text-4xl [&_h1]:dark:text-white [&_p]:text-left [&_p]:leading-relaxed [&_p]:text-gray-700 [&_p]:dark:text-gray-300">
                               {leftContent}
-                              <HeadingSquiggle />
+                              <Squiggle className="text-coral mx-auto mt-1 h-3 w-40" />
                             </div>
                           </div>
                         )}
@@ -100,7 +109,7 @@ export function DynamicTheme({
 
             return (
               <div className="relative mx-auto w-full max-w-[440px] px-4 py-4">
-                <DoodleDecorations />
+                <SketchDecorations />
                 <Card>
                   <div className="mx-auto flex flex-col items-center space-y-8">
                     <div className="relative flex flex-row items-center justify-center">
@@ -119,7 +128,7 @@ export function DynamicTheme({
                         {/* Title and description - center aligned */}
                         <div className="mb-4 flex w-full flex-col items-center text-center">
                           {titleContent}
-                          <HeadingSquiggle />
+                          <Squiggle className="text-coral mx-auto mt-1 h-3 w-40" />
                         </div>
 
                         {/* Form content - left aligned */}

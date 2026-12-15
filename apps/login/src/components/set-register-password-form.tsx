@@ -3,6 +3,7 @@
 import { lowerCaseValidator, numberValidator, symbolValidator, upperCaseValidator } from "@/helpers/validators";
 import { handleServerActionResponse } from "@/lib/client-utils";
 import { registerUser } from "@/lib/server/register";
+import { SketchFieldCompanion } from "@/components/sketchbook";
 import { PasswordComplexitySettings } from "@zitadel/proto/zitadel/settings/v2/password_settings_pb";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
@@ -12,7 +13,6 @@ import { Alert } from "./alert";
 import { AutoSubmitForm } from "./auto-submit-form";
 import { BackButton } from "./back-button";
 import { Button, ButtonVariants } from "./button";
-import { DoodleFieldCompanion } from "./doodle/doodle-field-companion";
 import { TextInput } from "./input";
 import { PasswordComplexity } from "./password-complexity";
 import { Spinner } from "./spinner";
@@ -102,7 +102,7 @@ export function SetRegisterPasswordForm({
     <>
       {samlData && <AutoSubmitForm url={samlData.url} fields={samlData.fields} />}
       <form className="w-full">
-        <DoodleFieldCompanion loginName={email} lookAwayOnReveal>
+        <SketchFieldCompanion seed={email} lookAwayOnReveal>
           <div className="mb-4 grid grid-cols-1 gap-4 pt-4">
             <div className="">
               <TextInput
@@ -134,7 +134,7 @@ export function SetRegisterPasswordForm({
               />
             </div>
           </div>
-        </DoodleFieldCompanion>
+        </SketchFieldCompanion>
 
         {passwordComplexitySettings && (
           <PasswordComplexity

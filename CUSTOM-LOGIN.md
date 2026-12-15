@@ -1,14 +1,13 @@
-# Custom doodle Login UI
+# Custom sketchbook Login UI
 
-Thin sketchbook skin on ZITADEL Login V2 (`apps/login`). Upstream auth logic stays; Console branding (logo, colors, font, theme mode, texts, policies, IdPs) still applies at runtime — no redeploy to change brand tokens.
+Thin sketchbook skin on ZITADEL Login V2 (`apps/login`), powered by [`@mamajees/sketchbook`](https://www.npmjs.com/package/@mamajees/sketchbook) (gallery: [mamajees.github.io/mamajees-sketchbook](https://mamajees.github.io/mamajees-sketchbook/)). Upstream auth logic stays; Console branding (logo, colors, font, theme mode, texts, policies, IdPs) still applies at runtime — no redeploy to change brand tokens.
 
 ## Layout
 
 | Path | Role |
 |------|------|
-| `apps/login/src/styles/doodle-skin.scss` | Sketch chrome (tilt, rough radius, fonts, motion) |
-| `apps/login/src/components/doodle/` | Original sun / moon / stars / cats / squiggle SVGs + cursor style injector |
-| `apps/login/src/assets/cursors/shar-mouse-outlined/` | Sharlene Yap's "Mousey Cursor" (outlined) pack, attributed to [sharyap.com](https://www.sharyap.com/) in the UI |
+| `@mamajees/sketchbook` | Design system: tokens, fonts, sketch utilities, RoughFilters, SketchCursors, SketchScene, gaze companions, doodlatar avatars |
+| `apps/login/src/styles/globals.scss` | Imports sketchbook `fonts.css` / `theme.css` / `utilities.css` (+ doodlatar CSS) |
 | `scripts/sync-login-upstream.sh` | Merge upstream tag into **custom-login-dev** + rebuild image |
 | `scripts/promote-custom-login.sh` | Fast-forward **custom-login** ← **custom-login-dev** after testing |
 
@@ -30,14 +29,14 @@ export NX_CLOUD_DISABLED=true
 corepack enable
 pnpm install --frozen-lockfile
 pnpm nx run @zitadel/login:build --skip-nx-cache
-docker build -t zitadel-login:v4.16.0-custom.3 apps/login
+docker build -t zitadel-login:v4.16.0-custom.4 apps/login
 ```
 
 In `zitadel-compose/.env`:
 
 ```env
 ZITADEL_VERSION=v4.16.0
-ZITADEL_LOGIN_IMAGE=zitadel-login:v4.16.0-custom.3
+ZITADEL_LOGIN_IMAGE=zitadel-login:v4.16.0-custom.4
 ```
 
 Then recreate only the login service. Stock `zitadel-api` stays `ghcr.io/zitadel/zitadel:${ZITADEL_VERSION}`. Bump API and login together from the same upstream tag.
@@ -51,15 +50,17 @@ Then recreate only the login service. Stock `zitadel-api` stays `ghcr.io/zitadel
 git push origin custom-login custom-login-dev
 ```
 
-Resolve conflicts on `custom-login-dev` (keep doodle files under `apps/login/src/styles/doodle-skin.scss` and `apps/login/src/components/doodle/`).
+Resolve conflicts on `custom-login-dev` (keep sketchbook imports under `apps/login` and `CUSTOM-LOGIN.md`).
 
 ## Theme
 
-- **Light:** paper background, sun + cats, coral squiggle under headings.
-- **Dark:** moon + stars + cats.
-- Console light/dark/auto and logo/colors override defaults.
-- `prefers-reduced-motion: reduce` disables boil/draw/float.
-- User markers are doodle-blobs (seeded by login name). Password/OTP fields get a larger gaze face (caret follow; look-away when a password is revealed).
+- Design language comes from `@mamajees/sketchbook` (paper, accent, boil, cursors, fonts).
+- **Light:** paper background, sun scene, coral squiggle under headings.
+- **Dark:** moon + stars scene.
+- Console light/dark/auto and logo/colors still override ZITADEL theme CSS vars used by buttons/backgrounds.
+- `prefers-reduced-motion: reduce` disables boil (package + `SketchAnimateProvider`).
+- User markers are doodlatar avatars (seeded by login name). Password/OTP fields use `SketchFieldCompanion` (caret follow; look-away when a password is revealed).
+- Shar Mouse cursors + “cursors by shar” credit ship via `SketchCursors` (see package ATTRIBUTION.md).
 
 ## Flutter (system browser PKCE)
 
@@ -72,4 +73,4 @@ No BFF. Use a **Native** app in Console:
 
 ## Out of scope
 
-Native in-app Session API BFF, copying thedoodlelibrary assets, changing Traefik or `zitadel-api`.
+Native in-app Session API BFF, forking sketchbook tokens into this repo, changing Traefik or `zitadel-api`.

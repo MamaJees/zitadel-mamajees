@@ -2,6 +2,7 @@
 
 import { handleServerActionResponse } from "@/lib/client-utils";
 import { resetPassword, sendPassword } from "@/lib/server/password";
+import { SketchFieldCompanion } from "@/components/sketchbook";
 import { create } from "@zitadel/client";
 import { ChecksSchema } from "@zitadel/proto/zitadel/session/v2/session_service_pb";
 import { LoginSettings } from "@zitadel/proto/zitadel/settings/v2/login_settings_pb";
@@ -13,7 +14,6 @@ import { Alert, AlertType } from "./alert";
 import { AutoSubmitForm } from "./auto-submit-form";
 import { BackButton } from "./back-button";
 import { Button, ButtonVariants } from "./button";
-import { DoodleFieldCompanion } from "./doodle/doodle-field-companion";
 import { TextInput } from "./input";
 import { Spinner } from "./spinner";
 import { Translated } from "./translated";
@@ -113,7 +113,7 @@ export function PasswordForm({ loginSettings, loginName, organization, defaultOr
     <>
       {samlData && <AutoSubmitForm url={samlData.url} fields={samlData.fields} />}
       <form className="w-full">
-        <DoodleFieldCompanion loginName={loginName} lookAwayOnReveal>
+        <SketchFieldCompanion seed={loginName} lookAwayOnReveal>
           <div className={`${error && "animate-shake transform-gpu"}`}>
             <TextInput
               type="password"
@@ -138,7 +138,7 @@ export function PasswordForm({ loginSettings, loginName, organization, defaultOr
 
             {loginName && <input type="hidden" name="loginName" autoComplete="username" value={loginName} />}
           </div>
-        </DoodleFieldCompanion>
+        </SketchFieldCompanion>
 
         {info && (
           <div className="py-4">

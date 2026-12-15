@@ -5,7 +5,7 @@ export const Spinner: FC<{ className?: string }> = ({ className = "" }) => {
     <svg
       role="status"
       aria-label="Loading"
-      className={`${className} text-primary-light-500 dark:text-primary-dark-500 doodle-spinner inline-block animate-spin`}
+      className={`${className} text-primary-light-500 dark:text-primary-dark-500 sketch-rough inline-block animate-spin`}
       viewBox="0 0 64 64"
       fill="none"
       stroke="currentColor"

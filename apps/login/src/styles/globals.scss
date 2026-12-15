@@ -13,7 +13,18 @@
   }
 }
 
-@import "./doodle-skin.scss";
+@import "@mamajees/sketchbook/fonts.css";
+@import "@mamajees/sketchbook/theme.css";
+@import "@mamajees/sketchbook/utilities.css";
+@import "@mamajees/doodlatar/doodlatar.css";
+@source "../../node_modules/@mamajees/sketchbook/dist";
+
+html.sketch-skin h1,
+html.sketch-skin .ztdl-h1 {
+  font-family: var(--font-display);
+  font-variation-settings: "INFM" 60;
+  letter-spacing: -0.01em;
+}
 
 html {
   --background-color: #ffffff;

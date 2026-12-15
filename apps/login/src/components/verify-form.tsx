@@ -4,6 +4,7 @@ import { Alert, AlertType } from "@/components/alert";
 import { handleServerActionResponse } from "@/lib/client-utils";
 import { UNKNOWN_USER_ID } from "@/lib/constants";
 import { resendVerification, sendVerification } from "@/lib/server/verify";
+import { SketchFieldCompanion } from "@/components/sketchbook";
 import { useTranslations } from "next-intl";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -11,7 +12,6 @@ import { useForm } from "react-hook-form";
 import { AutoSubmitForm } from "./auto-submit-form";
 import { BackButton } from "./back-button";
 import { Button, ButtonVariants } from "./button";
-import { DoodleFieldCompanion } from "./doodle/doodle-field-companion";
 import { TextInput } from "./input";
 import { Spinner } from "./spinner";
 import { Translated } from "./translated";
@@ -152,7 +152,7 @@ export function VerifyForm({ userId, loginName, organization, requestId, code, i
           </div>
         </Alert>
         <div className="mt-4">
-          <DoodleFieldCompanion loginName={loginName || userId || "verify"}>
+          <SketchFieldCompanion seed={loginName || userId || "verify"}>
             <TextInput
               type="text"
               autoComplete="one-time-code"
@@ -161,7 +161,7 @@ export function VerifyForm({ userId, loginName, organization, requestId, code, i
               label={t("verify.labels.code")}
               data-testid="code-text-input"
             />
-          </DoodleFieldCompanion>
+          </SketchFieldCompanion>
         </div>
 
         {error && (

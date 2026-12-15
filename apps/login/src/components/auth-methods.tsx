@@ -6,7 +6,7 @@ import { BadgeState, StateBadge } from "./state-badge";
 
 const cardClasses = (alreadyAdded: boolean) =>
   clsx(
-    "doodle-panel doodle-row relative bg-background-light-400 dark:bg-background-dark-400 group block space-y-1.5 rounded-md px-5 py-3 border border-divider-light dark:border-divider-dark transition-all",
+    "sketch sketch-hover-wash relative bg-background-light-400 dark:bg-background-dark-400 group block space-y-1.5 rounded-md px-5 py-3 border border-divider-light dark:border-divider-dark transition-all",
     alreadyAdded ? "opacity-50 cursor-default" : "hover:dark:bg-white/10",
   );
 

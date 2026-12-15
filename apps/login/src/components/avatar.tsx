@@ -1,7 +1,7 @@
 "use client";
 
-import { DoodleBlobAvatar } from "@/components/doodle/doodle-blob-avatar";
 import { getComponentRoundness } from "@/lib/theme";
+import { DoodleBlobAvatar } from "@/components/sketchbook";
 
 interface AvatarProps {
   name: string | null | undefined;
@@ -62,5 +62,7 @@ export function Avatar({ size = "base", name, loginName, imageUrl, shadow }: Ava
     );
   }
 
-  return <DoodleBlobAvatar loginName={loginName} name={name} size={size} className={shadow ? "shadow" : ""} />;
+  return (
+    <DoodleBlobAvatar seed={loginName} loginName={loginName} name={name} size={size} className={shadow ? "shadow" : ""} />
+  );
 }

@@ -1,7 +1,7 @@
 "use client";
 
-import { Monitor, Moon, Sun } from "@/components/doodle/doodle-icons";
 import { APPEARANCE_STYLES, getComponentRoundness, getThemeConfig } from "@/lib/theme";
+import { Monitor, Moon, Sun } from "@mamajees/sketchbook/icons";
 import { ThemeMode } from "@zitadel/proto/zitadel/settings/v2/branding_settings_pb";
 import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
@@ -57,23 +57,23 @@ export default function ThemeSwitch() {
 
   // themeMode is AUTO (1) or UNSPECIFIED (0): show light, system, dark options
   return (
-    <div className={`doodle-pill flex space-x-1 p-1 ${toggleRoundness} ${cardAppearance}`}>
+    <div className={`sketch-pill flex space-x-1 p-1 ${toggleRoundness} ${cardAppearance}`}>
       <button
-        className={`doodle-seg flex h-8 w-8 flex-row items-center justify-center ${toggleRoundness} transition-colors ${getSelectedButtonStyle(theme === "light")} ${theme === "light" ? "doodle-seg-active" : ""}`}
+        className={`sketch-blob flex h-8 w-8 flex-row items-center justify-center ${toggleRoundness} transition-colors ${getSelectedButtonStyle(theme === "light")} ${theme === "light" ? "sketch-focus" : ""}`}
         onClick={() => setTheme("light")}
         aria-label="Switch to light mode"
       >
         <Sun className="h-5 w-5" />
       </button>
       <button
-        className={`doodle-seg flex h-8 w-8 flex-row items-center justify-center ${toggleRoundness} transition-colors ${getSelectedButtonStyle(theme === "system")} ${theme === "system" ? "doodle-seg-active" : ""}`}
+        className={`sketch-blob flex h-8 w-8 flex-row items-center justify-center ${toggleRoundness} transition-colors ${getSelectedButtonStyle(theme === "system")} ${theme === "system" ? "sketch-focus" : ""}`}
         onClick={() => setTheme("system")}
         aria-label="Switch to system mode"
       >
         <Monitor className="h-5 w-5" />
       </button>
       <button
-        className={`doodle-seg flex h-8 w-8 flex-row items-center justify-center ${toggleRoundness} transition-colors ${getSelectedButtonStyle(theme === "dark")} ${theme === "dark" ? "doodle-seg-active" : ""}`}
+        className={`sketch-blob flex h-8 w-8 flex-row items-center justify-center ${toggleRoundness} transition-colors ${getSelectedButtonStyle(theme === "dark")} ${theme === "dark" ? "sketch-focus" : ""}`}
         onClick={() => setTheme("dark")}
         aria-label="Switch to dark mode"
       >

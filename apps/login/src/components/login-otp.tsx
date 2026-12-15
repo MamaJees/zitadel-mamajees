@@ -3,6 +3,7 @@
 import { completeFlowOrGetUrl } from "@/lib/client";
 import { handleServerActionResponse } from "@/lib/client-utils";
 import { updateOrCreateSession } from "@/lib/server/session";
+import { SketchFieldCompanion } from "@/components/sketchbook";
 import { create } from "@zitadel/client";
 import { RequestChallengesSchema } from "@zitadel/proto/zitadel/session/v2/challenge_pb";
 import { ChecksSchema } from "@zitadel/proto/zitadel/session/v2/session_service_pb";
@@ -15,7 +16,6 @@ import { Alert, AlertType } from "./alert";
 import { AutoSubmitForm } from "./auto-submit-form";
 import { BackButton } from "./back-button";
 import { Button, ButtonVariants } from "./button";
-import { DoodleFieldCompanion } from "./doodle/doodle-field-companion";
 import { TextInput } from "./input";
 import { Spinner } from "./spinner";
 import { Translated } from "./translated";
@@ -241,7 +241,7 @@ export function LoginOTP({ host, loginName, sessionId, requestId, organization, 
           </Alert>
         )}
         <div className="mt-4">
-          <DoodleFieldCompanion loginName={loginName || sessionId || "otp"}>
+          <SketchFieldCompanion seed={loginName || sessionId || "otp"}>
             <TextInput
               type="text"
               autoFocus
@@ -250,7 +250,7 @@ export function LoginOTP({ host, loginName, sessionId, requestId, organization, 
               autoComplete="one-time-code"
               data-testid="code-text-input"
             />
-          </DoodleFieldCompanion>
+          </SketchFieldCompanion>
         </div>
 
         {error && (

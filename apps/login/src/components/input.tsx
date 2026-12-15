@@ -33,7 +33,7 @@ export type TextInputProps = DetailedHTMLProps<InputHTMLAttributes<HTMLInputElem
 const styles = (error: boolean, disabled: boolean, roundnessClasses: string = "rounded-md", revealable: boolean) =>
   clsx(
     {
-      "doodle-input h-[40px] mb-[2px] p-[7px] bg-input-light-background dark:bg-input-dark-background transition-colors duration-300 grow": true,
+      "sketch-input h-[40px] mb-[2px] p-[7px] bg-input-light-background dark:bg-input-dark-background transition-colors duration-300 grow": true,
       "border border-input-light-border dark:border-input-dark-border hover:border-black hover:dark:border-white focus:border-primary-light-500 focus:dark:border-primary-dark-500": true,
       "focus:outline-none focus:ring-0 text-base text-black dark:text-white placeholder:italic placeholder-gray-700 dark:placeholder-gray-700": true,
       "border border-warn-light-500 dark:border-warn-dark-500 hover:border-warn-light-500 hover:dark:border-warn-dark-500 focus:border-warn-light-500 focus:dark:border-warn-dark-500":
@@ -100,7 +100,7 @@ export const TextInput = forwardRef<HTMLInputElement, TextInputProps>(
 
     return (
       <label className="text-12px text-input-light-label dark:text-input-dark-label relative flex flex-col">
-        <span className={`doodle-label mb-1 leading-3 ${error ? "text-warn-light-500 dark:text-warn-dark-500" : ""}`}>
+        <span className={`font-hand mb-1 leading-3 ${error ? "text-warn-light-500 dark:text-warn-dark-500" : ""}`}>
           {label} {required && "*"}
         </span>
         <input
@@ -130,7 +130,7 @@ export const TextInput = forwardRef<HTMLInputElement, TextInputProps>(
           <button
             type="button"
             tabIndex={-1}
-            className="doodle-reveal-btn"
+            className="scribble-link absolute right-2 bottom-[22px] z-20 translate-y-1/2 text-[11px] font-semibold"
             aria-pressed={shown}
             aria-label={shown ? "Hide password" : "Show password"}
             onMouseDown={(e) => {
